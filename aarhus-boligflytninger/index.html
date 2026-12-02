@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unge flytter til Aarhus, små børn flytter ud</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#000;font:16px/1.45 system-ui,sans-serif}
+.wrap{position:relative;display:grid;gap:14px;padding:clamp(14px,4vw,28px);background:#e9eef2;border-radius:12px}
+h1,p,figure{margin:0} h1{color:#023b7e;font-size:clamp(24px,5.4vw,35px);line-height:1.12;letter-spacing:-.025em}
+header p{margin-top:8px;max-width:65ch}
+.panel{min-width:0;background:#fff;border:1px solid #cfd8e3;border-radius:10px;padding:12px}
+.legend,.controls,.numbers{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.legend{font-size:.84rem;margin-bottom:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.swatch{width:12px;height:12px;border-radius:3px}
+.controls{margin:0 0 12px;font-size:.88rem}
+.controls label{display:grid;gap:4px;max-width:100%;font-weight:650}
+select,input{font:inherit;max-width:100%;accent-color:#023b7e}
+select{min-height:44px;background:white;color:#023b7e;border:1px solid #617a93;border-radius:6px;padding:5px}
+input[type=range]{width:100%;min-height:38px;margin:0}
+:focus-visible{outline:2px solid #023b7e;outline-offset:3px}
+svg{display:block;width:100%;touch-action:pan-y}
+svg text{font:11px system-ui,sans-serif;fill:#334155}
+.numbers{align-items:stretch;margin-top:8px}
+.metric{flex:1 1 124px;padding:7px 10px;background:#e9eef2;border-radius:5px;font-size:.82rem}
+.metric strong{display:block;color:#023b7e;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.metric small{font-size:inherit;color:#334155}
+.readout{margin-top:8px;font-size:.88rem;font-weight:650}
+footer{font-size:.77rem;color:#334155}
+a{color:#023b7e}
+details{margin-top:10px;font-size:.84rem}
+summary{cursor:pointer;color:#023b7e;width:fit-content;padding:6px 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:5px;border-bottom:1px solid #cfd8e3}
+th:first-child,td:first-child{text-align:left}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header><h1>Unge flytter til Aarhus, små børn flytter ud</h1><p>Flytninger mellem Aarhus Kommune og andre danske kommuner blandt 0–5-årige og 18–24-årige.</p></header>
+<section class="panel" aria-label="Interaktiv grafik">
+<form class="controls" onsubmit="return false"></form>
+<div class="legend"></div>
+<svg role="img" aria-label="Unge flytter til Aarhus, små børn flytter ud. Data kan også læses i tabellen."></svg>
+<div class="readout" aria-live="polite"></div>
+<div class="numbers"></div>
+<details><summary>Se tallene i en tabel</summary><table></table></details>
+</section>
+<footer>Kilde: <a href="https://www.statistikbanken.dk/FLY66" target="_blank" rel="noopener">Danmarks Statistik, FLY66</a>. Opgørelsen tæller flytninger. En person kan optræde flere gange.</footer>
+</main>
+<script>
+const config = {"kind": "fly", "years": [2023, 2024, 2025], "rows": [[2023, "0–5 år", 595, 1419], [2023, "18–24 år", 12082, 5260], [2024, "0–5 år", 581, 1406], [2024, "18–24 år", 11775, 4976], [2025, "0–5 år", 546, 1539], [2025, "18–24 år", 11513, 4612]]};
+const project = 'aarhus-boligflytninger';
+const find = (selector) => document.querySelector(selector);
+const svg = find('svg');
+const controls = find('.controls');
+const blue = '#023b7e';
+const rust = '#a64b18';
+const number = new Intl.NumberFormat('da-DK', {maximumFractionDigits: 1});
+const format = (value) => number.format(value);
+const signed = (value) => value > 0 ? '+' + format(value) : format(value);
+let year = config.years?.at(-1);
+let series = 0;
+let period = 0;
+let index = 0;
+function select(label, options, initial, change) {
+  const wrapper = document.createElement('label');
+  wrapper.textContent = label;
+  const input = document.createElement('select');
+  options.forEach((value, i) => input.add(new Option(value, i)));
+  input.selectedIndex = initial;
+  input.addEventListener('change', () => { change(input.selectedIndex); update(); });
+  wrapper.append(input);
+  controls.append(wrapper);
+}
+function range() {
+  const input = document.createElement('input');
+  input.type = 'range';
+  input.min = 0;
+  input.setAttribute('aria-label', config.kind === 'price' ? 'Vælg kvartal' : 'Vælg år');
+  input.addEventListener('input', () => { index = Number(input.value); update(); });
+  find('.readout').before(input);
+  return input;
+}
+function legend(labels, colors) {
+  find('.legend').innerHTML = labels.map((label, i) =>
+    '<span><i class="swatch" aria-hidden="true" style="background:' + colors[i] + '"></i>' + label + '</span>'
+  ).join('');
+}
+function table(headers, rows) {
+  find('table').innerHTML = '<thead><tr>' + headers.map(label => '<th scope="col">'+label+'</th>').join('') +
+    '</tr></thead><tbody>' + rows.map(row => '<tr><th scope="row">' + row[0] + '</th>' +
+    row.slice(1).map(value => '<td>' + value + '</td>').join('') + '</tr>').join('') + '</tbody>';
+}
+function metrics(label, values) {
+  find('.readout').textContent = label;
+  find('.numbers').innerHTML = values.map(([title, value, note]) =>
+    '<div class="metric">'+title+'<strong>'+value+'</strong><small>'+(note || '')+'</small></div>'
+  ).join('');
+}
+function chartElement(name, attrs, value) {
+  const element = document.createElementNS('http://www.w3.org/2000/svg', name);
+  for (const [key, val] of Object.entries(attrs)) element.setAttribute(key, val);
+  if (value !== undefined) element.textContent = value;
+  svg.append(element);
+}
+function line(x1,y1,x2,y2,stroke) {
+  chartElement('line',{x1,y1,x2,y2,stroke});
+}
+function label(x,y,value,anchor='start') {
+  chartElement('text',{x,y,'text-anchor':anchor},value);
+}
+function rect(x,y,width,height,fill) {
+  chartElement('rect',{x,y,width,height,fill,rx:2});
+}
+let pointerScale;
+function base(height) {
+  const width = Math.max(220, svg.clientWidth);
+  svg.replaceChildren();
+  svg.style.height = height + 'px';
+  svg.setAttribute('viewBox', '0 0 '+width+' '+height);
+  return width;
+}
+function timeline(rows, isPrice) {
+  const width = base(218);
+  const left = 43, right = width-12, top = 14, bottom = 187;
+  const slots = rows.length - (isPrice ? 1 : 0);
+  const step = (right-left)/slots;
+  const x = (i) => left + step*(i + (isPrice ? 0 : .5));
+  pointerScale = {left, step, offset:isPrice ? 0 : .5, count:rows.length};
+  const largest = isPrice ? 50000 : Math.max(...rows.map(row => row[1]));
+  const unit = isPrice ? 10000 : largest > 1500 ? 1000 : largest > 500 ? 200 : 100;
+  const max = Math.ceil(largest/unit)*unit;
+  const y = (v) => bottom - v/max*(bottom-top);
+  for (let tick=0; tick<=max; tick+=unit) {
+    line(left,y(tick),right,y(tick),'#cfd8e3');
+    label(left-5,y(tick)+3,format(tick),'end');
+  }
+  if (isPrice) {
+    for (const [column,color] of [[1,blue],[2,rust]]) {
+      const points = rows.map((row,i) => x(i)+','+y(row[column])).join(' ');
+      chartElement('polyline',{points,fill:'none',stroke:color,'stroke-width':2.8,'stroke-linejoin':'round'});
+    }
+    line(x(index),top,x(index),bottom,'#617a93');
+    for (const [column,color] of [[1,blue],[2,rust]]) {
+      chartElement('circle',{cx:x(index),cy:y(rows[index][column]),r:5,fill:color,stroke:'#fff','stroke-width':2});
+    }
+  } else {
+    rows.forEach((row,i) => rect(x(i)-step*.34,y(row[1]),step*.68,bottom-y(row[1]),i===index?blue:'#799fc7'));
+  }
+  const years = rows.map((row,i) => [String(row[0]).slice(0,4),i]).filter((item,i) => i===0 || item[0]!==String(rows[i-1][0]).slice(0,4));
+  const stride = width < 380 ? 3 : 2;
+  years.forEach(([value,i],j) => {
+    if (j % stride === 0) label(Math.max(14,Math.min(width-14,x(i))),207,value,'middle');
+  });
+}
+function migration(rows) {
+  const width=base(175), start=0, right=width-48;
+  const max=Math.max(...config.rows.flatMap(row=>[row[2],row[3]]));
+  rows.forEach((row,i) => {
+    const top= i*84+12;
+    label(start,top,row[1]);
+    [blue,rust].forEach((color,j) => {
+      const value=row[j+2], size=value/max*(right-start), y=top+8+j*24;
+      rect(start,y,size,17,color);
+      label(start+size+5,y+13,format(value));
+    });
+  });
+}
+let slider;
+let dataRows;
+if (config.kind === 'price') {
+  slider = range();
+  dataRows = config.rows;
+  index = dataRows.length-1;
+  legend(['Ejerlejligheder','Parcel- og rækkehuse'],[blue,rust]);
+  table(['Kvartal','Ejerlejlighed','Parcel-/rækkehus'],dataRows.slice().reverse().map(([q,a,b])=>[quarter(q),format(a),format(b)]));
+} else if (config.kind === 'build') {
+  select('Boligtype',config.labels,0,next=>{series=next;});
+  if (config.rows.length > 1) select('Periode',['Hele kalenderår','Januar–september'],0,next=>{
+    period=next;
+    index=config.rows[period].length-1;
+  });
+  slider=range();
+  index=config.rows[0].length-1;
+} else {
+  if (config.years.length > 1) select('År',config.years,config.years.length-1,next=>{year=config.years[next];});
+  legend(['Til Aarhus','Fra Aarhus'],[blue,rust]);
+}
+function quarter(q) {return q.at(-1)+'. kvartal '+q.slice(0,4);}
+function draw() {
+  if (config.kind === 'fly') migration(dataRows);
+  else timeline(dataRows, config.kind === 'price');
+}
+function update() {
+  if (config.kind === 'price') {
+    const [q,a,b,ap,bp]=dataRows[index];
+    metrics(quarter(q),[
+      ['Ejerlejligheder',format(a)+' kr./m²',signed(ap)+' % på ét år'],
+      ['Parcel- og rækkehuse',format(b)+' kr./m²',signed(bp)+' % på ét år']
+    ]);
+  } else if (config.kind === 'build') {
+    dataRows=config.rows[period].map(row=>[row[0],row[series+1]]);
+    const [y,value]=dataRows[index];
+    metrics(period ? 'Januar–september '+y : String(y),[[config.labels[series],format(value),'fuldførte boliger']]);
+    table(['År','Fuldførte boliger'],dataRows.slice().reverse().map(([a,b])=>[a,format(b)]));
+  } else {
+    dataRows=config.rows.filter(row=>row[0]===year);
+    metrics('Nettotilflytning i '+year,dataRows.map(row=>[row[1],signed(row[2]-row[3])]));
+    table(['Alder','Til Aarhus','Fra Aarhus','Netto'],dataRows.map(row=>[row[1],format(row[2]),format(row[3]),signed(row[2]-row[3])]));
+  }
+  if (slider) {
+    slider.max=dataRows.length-1;
+    slider.value=index;
+    slider.setAttribute('aria-valuetext',find('.readout').textContent);
+  }
+  draw();
+}
+if (slider) {
+  function pick(event) {
+    const {left,step,offset,count}=pointerScale;
+    const next=Math.max(0,Math.min(count-1,Math.round((event.clientX-svg.getBoundingClientRect().left-left)/step-offset)));
+    if (next!==index) { index=next; update(); }
+  }
+  svg.addEventListener('pointermove',event=>{if(event.pointerType==='mouse') pick(event);});
+  svg.addEventListener('click',pick);
+}
+update();
+let chartWidth=svg.clientWidth;
+new ResizeObserver(()=>{
+  if (svg.clientWidth!==chartWidth) {
+    chartWidth=svg.clientWidth;
+    draw();
+  }
+}).observe(svg);
+(function () {
+  if (window.parent === window) return;
+  const wrap=find('.wrap');
+  let lastHeight=0, lastWidth=0, scheduled=false;
+  function measure() {
+    scheduled=false;
+    const visible=[...wrap.children].filter(el=>getComputedStyle(el).display!=='none');
+    const bottom=Math.max(...visible.map(el=>el.offsetTop+el.offsetHeight));
+    const height=Math.ceil(bottom+parseFloat(getComputedStyle(wrap).paddingBottom));
+    if (height>0 && height!==lastHeight) {
+      lastHeight=height;
+      window.parent.postMessage({type:project+':resize',height},'*');
+    }
+  }
+  function schedule() {
+    if (!scheduled) {scheduled=true;requestAnimationFrame(measure);}
+  }
+  new ResizeObserver(()=>{
+    if (wrap.clientWidth!==lastWidth) {lastWidth=wrap.clientWidth;schedule();}
+  }).observe(wrap);
+  new MutationObserver(schedule).observe(wrap,{childList:true,subtree:true,characterData:true});
+  wrap.addEventListener('toggle',schedule,true);
+  window.addEventListener('load',schedule);
+  document.fonts?.ready.then(schedule);
+  schedule();
+})();
+</script>
+</body>
+</html>
