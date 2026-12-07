@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sådan kommer AGF i mesterskabsspillet</title>
+<style>
+:root{color-scheme:light;--navy:#08294f;--blue:#023b7e;--pale:#e9eef2;--line:#cfd8e3;--green:#006344;--red:#a42e38}
+*{box-sizing:border-box}body{margin:0;color:#000;font:16px/1.45 system-ui,sans-serif;background:var(--pale)} main{position:relative;max-width:980px;margin:auto;padding:clamp(10px,2.4vw,25px)}
+.hero{border-radius:16px;padding:clamp(18px,4vw,40px);color:white;background:linear-gradient(125deg,#08294f,#023b7e);overflow:hidden;position:relative}
+.hero::before,.hero::after{content:"";position:absolute;border:1px solid #ffffff36;pointer-events:none}.hero::before{width:186px;height:110%;right:9%;top:-5%;transform:rotate(-22deg)}.hero::after{width:120px;height:120px;border-radius:50%;right:calc(9% + 34px);top:35%}
+.hero>*{position:relative;z-index:1}.label{margin:0 0 8px;font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800}h1{font-size:clamp(1.9rem,5vw,3.8rem);line-height:1.04;letter-spacing:-.045em;margin:0;max-width:12em}.intro{max-width:46ch;margin:12px 0 0}.stats{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:18px;font-size:.92rem}.stats strong{font-size:1.25rem}
+.board{margin:14px 0;background:#fff;padding:14px 16px;border-radius:12px;border-left:5px solid var(--blue);position:relative;overflow:hidden}.board[data-state=in]{background:#e5f4eb;border-color:var(--green)}.board[data-state=out]{background:#fbecef;border-color:var(--red)}h2{font-size:1.22rem;margin:0 0 6px}.board p{margin:0}.board h2,.board p{position:relative;z-index:1}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}.panel{min-width:0;background:#fff;border-radius:12px;padding:10px}.tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.hint,small,.notes{font-size:.82rem;color:#334155}.hint{margin:5px 0}.round{border:1px solid var(--line);border-radius:9px;margin:0 0 7px;overflow:hidden}.round summary{cursor:pointer;background:var(--pale);padding:8px 10px;font-weight:750}.round summary small{float:right}.round[open] summary{border-bottom:1px solid var(--line)}
+.match{padding:7px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px;border-bottom:1px solid var(--line)}.match:last-child{border-bottom:0}.match.agf{background:#dfe9f6;border-left:3px solid var(--blue);padding-left:4px}.teams{font-size:.84rem;line-height:1.2}.teams span{display:block}.teams span+span{margin-top:3px}.teams strong{font-weight:850}.choices{display:flex;align-items:center;gap:3px}
+button{color:#000;background:#fff;border:1px solid #91a6bc;border-radius:6px;padding:6px 8px;cursor:pointer;font:inherit;font-size:.82rem;font-weight:700;min-height:36px}button:hover{background:#eef5ff}button[aria-pressed=true],.primary{background:var(--blue);color:white;border-color:var(--blue)}.primary:hover{background:var(--navy)}.pick{min-width:35px;padding:4px}.score{min-width:43px;padding:4px;font-variant-numeric:tabular-nums} :focus-visible{outline:3px solid #0865b8;outline-offset:2px}.fixed{font-size:.82rem;font-weight:750}.club{white-space:normal}
+table{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:6px 5px}th.club, td.club{text-align:left}thead{background:var(--blue);color:white}tbody tr{border-bottom:1px solid var(--line)}tbody tr:nth-child(even){background:#f4f7fa}tbody tr.agf{background:#dfe9f6;font-weight:850}tbody tr.cut{border-bottom:3px solid var(--blue)}tbody tr.tie-cut{background:#fff3dc}.notes{margin:10px 0}.notes a{color:var(--blue)}.pos{width:2em}.goal{white-space:nowrap} .mobile-table{display:inline-block;margin-top:8px}
+dialog{border:1px solid var(--line);border-radius:14px;color:var(--navy);max-width:calc(100vw - 24px);width:340px;padding:18px}dialog::backdrop{background:#08294f80}dialog label{display:grid;gap:4px;margin:8px 0}input{font:inherit;padding:5px;width:100%;border:1px solid #91a6bc;border-radius:5px}dialog .tools{justify-content:flex-end}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.confetti{position:absolute;top:-16px;width:7px;height:11px;background:var(--color);left:var(--left);animation:fall var(--duration) var(--delay) both linear}
+.thumb{position:absolute;left:50%;top:-90px;font-size:clamp(3.2rem,10vw,5.4rem);line-height:1;filter:drop-shadow(0 3px 4px #08294f55);animation:drop var(--duration) both linear}
+@keyframes fall{0%{opacity:0}8%,88%{opacity:1}100%{top:100%;transform:translateX(var(--drift)) rotate(740deg);opacity:0}}
+@keyframes drop{0%{opacity:0;transform:translateX(-50%) rotate(-22deg)}12%{opacity:1}45%{transform:translateX(-120%) rotate(16deg)}83%{opacity:1}100%{top:100%;transform:translateX(20%) rotate(-14deg);opacity:0}}
+@media(min-width:651px){.layout{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:18px}.mobile-table{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="fx" aria-hidden="true"></div>
+<header class="hero">
+<p class="label">Superligaen · Grundspillet 2026/27</p>
+<h1>Sådan kommer AGF i mesterskabsspillet</h1>
+<p class="intro">Kan de forsvarende mestre nå top 6? Tip de sidste kampe, og se, hvor AGF ender.</p>
+<div class="stats"><span><strong>7.</strong> plads</span><span><strong>22</strong> point</span><span><strong>5</strong> AGF-kampe tilbage</span></div>
+</header>
+<section class="board" aria-labelledby="outcome"><div aria-live="polite" aria-atomic="true"><h2 id="outcome"></h2><p id="outcome-detail"></p></div><button class="mobile-table" type="button" id="jump-table">Se stillingen</button></section>
+<div class="layout">
+<section class="panel" aria-labelledby="matches-title">
+<h2 id="matches-title">Tip kampene</h2>
+<p class="hint"><strong>Fem AGF-sejre sikrer top 6.</strong></p>
+<p class="hint">1 = hjemmesejr · X = uafgjort · 2 = udesejr.<br>Brug målknappen, hvis du vil sætte den præcise score.</p>
+<div class="tools"><button id="sweep" class="primary" type="button">Lad AGF vinde alle fem</button><button id="draws" type="button">Sæt resten til X</button><button id="reset" type="button">Nulstil</button></div>
+<div id="fixtures"></div>
+<button id="bottom-table" class="mobile-table" type="button">Se stillingen</button>
+</section>
+<section class="panel" aria-labelledby="table-title" id="standings">
+<h2 id="table-title" tabindex="-1">Din stilling</h2>
+<p class="hint" id="progress"></p>
+<table aria-labelledby="table-title"><thead><tr><th scope="col" class="pos">Nr.</th><th scope="col" class="club">Hold</th><th scope="col">K</th><th scope="col">Mål</th><th scope="col">Diff.</th><th scope="col">P</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="notes">Stregen markerer grænsen til mesterskabsspillet. Bruger du 1 X 2, regner vi med 1–0, 0–0 eller 0–1. Ved lige mange point tæller målforskel og dernæst scorede mål. Står hold stadig lige, markerer vi dem som delt, fordi indbyrdes resultater fra hele grundspillet ikke indgår. <a href="https://cms.divisionsforeningen.dk/assets/9594e52f-ba79-4e16-bb11-44e7f89e2344#page=6" target="_blank" rel="noopener">Turneringsregler</a></p>
+</section>
+</div>
+<noscript>Slå JavaScript til for at bruge simulatoren.</noscript>
+</main>
+<dialog id="score-dialog"><form id="score-form"><h2>Sæt mål</h2><label><span id="home-label"></span><input id="home-goals" type="number" min="0" max="99" step="1" required></label><label><span id="away-label"></span><input id="away-goals" type="number" min="0" max="99" step="1" required></label><div class="tools"><button id="cancel" type="button">Annuller</button><button class="primary" type="submit">Gem resultat</button></div></form></dialog>
+<script>
+'use strict';
+// Opdater kun denne linje efter kampen. Brug [hjemmemål, udebanemål] i stedet for null.
+const winterResult = null;
+const teams = {
+  FCM:['FC Midtjylland',17,39,34,18], FCK:['F.C. København',17,34,31,19],
+  VFF:['Viborg FF',16,30,26,15], FCN:['FC Nordsjælland',17,27,32,20],
+  BIF:['Brøndby IF',17,24,26,26], OB:['OB',17,24,22,23],
+  AGF:['AGF',17,22,26,24], ACH:['AC Horsens',17,20,28,27],
+  RFC:['Randers FC',17,16,17,29], SIF:['Silkeborg IF',17,15,20,33],
+  LBK:['Lyngby Boldklub',17,12,22,35], SJE:['Sønderjyske',16,10,21,36]
+};
+const rounds = [
+  ['17. runde','7. december','VFF-SJE'],
+  ['18. runde','21. februar','SJE-AGF FCK-VFF LBK-BIF FCM-OB SIF-RFC FCN-ACH'],
+  ['19. runde','28. februar','OB-LBK RFC-SJE BIF-FCN VFF-SIF AGF-FCK ACH-FCM'],
+  ['20. runde','7. marts','OB-AGF FCK-RFC LBK-ACH FCM-VFF SIF-BIF FCN-SJE'],
+  ['21. runde','14. marts','SJE-LBK FCK-SIF RFC-FCM VFF-BIF AGF-FCN ACH-OB'],
+  ['22. runde','21. marts','OB-RFC LBK-FCK FCM-AGF BIF-ACH SIF-SJE FCN-VFF']
+].map(([label,date,pairs]) => ({
+  label,date,matches:pairs.split(' ').map((id) => {
+    const [home,away] = id.split('-');
+    return {id,home,away,fixed:id==='VFF-SJE' ? winterResult : null};
+  })
+}));
+const matches = rounds.flatMap(round => round.matches);
+const playable = matches.filter(match => !match.fixed);
+const tips = new Map();
+const defaults = {'1':[1,0], X:[0,0], '2':[0,1]};
+const $ = id => document.getElementById(id);
+const result = match => match.fixed || tips.get(match.id);
+const sign = score => score[0]===score[1] ? 'X' : score[0]>score[1] ? '1' : '2';
+const isAgf = match => [match.home,match.away].includes('AGF');
+const diff = row => row.gf-row.ga;
+const compare = (a,b) => b.points-a.points || diff(b)-diff(a) || b.gf-a.gf;
+function standings() {
+  const rows = Object.entries(teams).map(([id,[name,games,points,gf,ga]]) => ({id,name,games,points,gf,ga}));
+  const byId = Object.fromEntries(rows.map(row => [row.id,row]));
+  for (const match of matches) {
+    const score = result(match);
+    if (!score) continue;
+    const [home,away] = score;
+    for (const [id,gf,ga] of [[match.home,home,away],[match.away,away,home]]) {
+      const row = byId[id];
+      row.games++;
+      row.gf += gf;
+      row.ga += ga;
+      row.points += gf===ga ? 1 : gf>ga ? 3 : 0;
+    }
+  }
+  return rows.sort(compare);
+}
+const matchRows = new Map();
+const roundCounts = new Map();
+const fixtures = $('fixtures');
+for (const [index, round] of rounds.entries()) {
+  const detail = document.createElement('details');
+  detail.className = 'round';
+  detail.open = index===1 || (index===0 && !winterResult);
+  detail.innerHTML = '<summary><span></span><small></small></summary>';
+  detail.querySelector('summary span').textContent = round.label + ' · ' + round.date;
+  roundCounts.set(round, detail.querySelector('small'));
+  for (const match of round.matches) {
+    const row = document.createElement('div');
+    row.className = 'match' + (isAgf(match) ? ' agf' : '');
+    const name = id => id==='AGF' ? '<strong>AGF</strong>' : teams[id][0];
+    const label = teams[match.home][0] + ' mod ' + teams[match.away][0];
+    row.innerHTML = '<div class="teams"><span>'+name(match.home)+'</span><span>'+name(match.away)+'</span></div>';
+    if (match.fixed) {
+      row.insertAdjacentHTML('beforeend','<span class="fixed">Spillet · '+match.fixed.join('–')+'</span>');
+    } else {
+      const controls = document.createElement('div');
+      controls.className = 'choices';
+      controls.setAttribute('role','group');
+      controls.setAttribute('aria-label',label);
+      for (const key of ['1','X','2']) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'pick';
+        button.textContent = key;
+        button.dataset.pick = key;
+        button.setAttribute('aria-label',{'1':'1, hjemmesejr',X:'X, uafgjort','2':'2, udesejr'}[key]);
+        button.onclick = () => {
+          const selected = tips.get(match.id);
+          if (selected === defaults[key]) tips.delete(match.id);
+          else tips.set(match.id,defaults[key]);
+          render();
+        };
+        controls.append(button);
+      }
+      const score = document.createElement('button');
+      score.type = 'button';
+      score.className = 'score';
+      score.onclick = () => openScore(match);
+      controls.append(score);
+      row.append(controls);
+      matchRows.set(match,row);
+    }
+    detail.append(row);
+  }
+  fixtures.append(detail);
+}
+const dialog = $('score-dialog');
+let editing;
+function openScore(match) {
+  editing = match;
+  const [home,away] = result(match) || [0,0];
+  $('home-label').textContent = teams[match.home][0];
+  $('away-label').textContent = teams[match.away][0];
+  $('home-goals').value = home;
+  $('away-goals').value = away;
+  dialog.showModal();
+}
+$('cancel').onclick = () => dialog.close();
+$('score-form').onsubmit = event => {
+  event.preventDefault();
+  tips.set(editing.id,[$('home-goals').valueAsNumber,$('away-goals').valueAsNumber]);
+  dialog.close();
+  render();
+};
+let previousState = '';
+function animate(state) {
+  const fx = document.querySelector('.fx');
+  fx.replaceChildren();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (state!=='in' && state!=='out') return;
+  const duration = Math.max(2, Math.min(4.5, fx.clientHeight/470));
+  fx.style.setProperty('--duration',duration+'s');
+  if (state==='out') {
+    const thumb = document.createElement('span');
+    thumb.className = 'thumb';
+    thumb.textContent = '👎';
+    fx.append(thumb);
+  }
+  if (state==='in') {
+    for (let i=0;i<56;i++) {
+      const piece = document.createElement('span');
+      piece.className = 'confetti';
+      piece.style.setProperty('--color',['#023b7e','#268358','#f3ab1a','#ef527c','#68a9da'][i%5]);
+      piece.style.setProperty('--left',Math.random()*100+'%');
+      piece.style.setProperty('--delay',Math.random()*.65+'s');
+      piece.style.setProperty('--drift',(Math.random()*96-48)+'px');
+      fx.append(piece);
+    }
+  }
+}
+function render() {
+  for (const [match,row] of matchRows) {
+    const score = result(match);
+    for (const button of row.querySelectorAll('.pick')) {
+      button.setAttribute('aria-pressed',String(Boolean(score && sign(score)===button.dataset.pick)));
+    }
+    const button = row.querySelector('.score');
+    button.textContent = score ? score.join('–') : 'Mål';
+    button.setAttribute('aria-label','Sæt mål'+(score ? ', '+score.join(' mod ') : ''));
+  }
+  for (const [round,count] of roundCounts) {
+    const available = round.matches.filter(match => !match.fixed);
+    count.textContent = available.length ? available.filter(result).length+'/'+available.length : 'Spillet';
+  }
+  const rows = standings();
+  const remaining = playable.length-tips.size;
+  const agf = rows.find(row=>row.id==='AGF');
+  const agfRank = rows.filter(row=>compare(row,agf)<0).length+1;
+  const agfLast = agfRank+rows.filter(row=>compare(row,agf)===0).length-1;
+  const boundaryTie = compare(rows[5],rows[6])===0;
+  const state = remaining ? '' : agfLast<=6 ? 'in' : agfRank>6 ? 'out' : 'tie';
+  const position = agfRank===agfLast ? agfRank+'. plads' : 'delt '+agfRank+'. plads';
+  const headings = {in:'AGF er i mesterskabsspillet!',out:'AGF misser mesterskabsspillet',tie:'AGF deler plads ved top 6-stregen'};
+  const board = document.querySelector('.board');
+  board.dataset.state = state;
+  $('outcome').textContent = headings[state] || 'AGF på '+position;
+  $('outcome-detail').textContent = state==='tie'
+    ? agf.points+' point. Placeringen afgøres efter reglerne om indbyrdes opgør.'
+    : state ? agf.points+' point · '+position+' i dit scenarie.'
+    : agf.points+' point · '+(remaining===1 ? '1 kamp mangler et tip.' : remaining+' kampe mangler et tip.');
+  if (state!==previousState) animate(state);
+  previousState = state;
+  $('progress').textContent = remaining ? tips.size+' af '+playable.length+' kampe tippet. Uvalgte kampe tæller først med, når du tipper dem.' : 'Slutstilling for dit scenarie.';
+  $('rows').innerHTML = rows.map((row,index) => {
+    const rank = rows.filter(other=>compare(other,row)<0).length+1;
+    const tied = rows.filter(other=>compare(other,row)===0).length>1;
+    const tieCut = boundaryTie && compare(row,rows[5])===0;
+    const classes = [row.id==='AGF'?'agf':'',index===5?'cut':'',tieCut?'tie-cut':''].join(' ');
+    const difference = diff(row);
+    return '<tr class="'+classes+'"><td>'+(tied?'='+rank:rank)+'</td><th scope="row" class="club">'+row.name+'</th><td>'+row.games+'</td><td class="goal">'+row.gf+'–'+row.ga+'</td><td>'+(difference>0?'+':'')+difference+'</td><td><strong>'+row.points+'</strong></td></tr>';
+  }).join('');
+}
+$('sweep').onclick = () => {
+  for (const match of playable.filter(isAgf)) tips.set(match.id,defaults[match.home==='AGF'?'1':'2']);
+  render();
+};
+$('draws').onclick = () => {
+  for (const match of playable) if (!tips.has(match.id)) tips.set(match.id,defaults.X);
+  render();
+};
+$('reset').onclick = () => {tips.clear();render();};
+for (const id of ['jump-table','bottom-table']) $(id).onclick = () => $('table-title').focus();
+render();
+</script>
+<script>
+(() => {
+  const wrap = document.querySelector('.wrap');
+  if (window.parent === window) return;
+
+  let lastHeight = 0;
+  let lastWidth = 0;
+  let scheduled = false;
+
+  function measure() {
+    scheduled = false;
+    const top = wrap.getBoundingClientRect().top;
+    let bottom = 0;
+    for (const child of wrap.children) {
+      const style = getComputedStyle(child);
+      // The animation overlay is out of flow and must never affect iframe sizing.
+      if (style.display === 'none' || style.position === 'absolute') continue;
+      bottom = Math.max(bottom, child.getBoundingClientRect().bottom - top);
+    }
+    const height = Math.ceil(bottom + parseFloat(getComputedStyle(wrap).paddingBottom));
+    if (height > 0 && height !== lastHeight) {
+      lastHeight = height;
+      window.parent.postMessage({type:'agf-mesterskabsspillet:resize',height}, '*');
+    }
+  }
+
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(measure);
+  }
+
+  if (window.ResizeObserver) {
+    new ResizeObserver(() => {
+      const width = wrap.clientWidth;
+      if (width === lastWidth) return;
+      lastWidth = width;
+      schedule();
+    }).observe(wrap);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(schedule).observe(wrap, {
+      childList:true, subtree:true, characterData:true
+    });
+  }
+  wrap.addEventListener('toggle', schedule, true);
+  wrap.addEventListener('animationend', schedule);
+  window.addEventListener('load', schedule);
+  if (document.fonts) document.fonts.ready.then(schedule);
+  schedule();
+})();
+</script>
+</body>
+</html>
