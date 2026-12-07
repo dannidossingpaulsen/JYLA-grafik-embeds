@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foreningsansøgninger – Favrskov Kommune</title>
+<style>
+:root{--ink:#023b7e;--blue:#dfe9f6;--line:#cfd8e3;--muted:#334155}
+*{box-sizing:border-box}body{margin:0;background:#e9eef2;color:#000;font:16px/1.45 system-ui,-apple-system,Segoe UI, sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(12px, 3vw, 24px);overflow-wrap:anywhere}header{padding:4px 0}
+h1{font-family:Georgia,serif;font-size:clamp(25px,4vw,36px);line-height:1.08;margin:0 0 8px}header p{margin:0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(10px,2vw,16px)}.stat span{display:block;color:var(--muted);font-size:14px}.stat strong{font-size:clamp(18px,3vw,30px);color:var(--ink)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 12px}input,select{font:inherit;border:1px solid #aebdca;border-radius:9px;padding:11px 12px;background:white;color:#000}input{flex:1 1 220px}input,select{min-width:0;max-width:100%;min-height:44px}
+.hint{color:var(--muted);font-size:14px;margin:8px 0 14px}.entry{background:white;border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:15px 16px;display:grid;grid-template-columns:42px minmax(0,1fr) auto 12px;gap:12px;align-items:center}summary::-webkit-details-marker{display:none}
+.num{background:var(--blue);color:var(--ink);font-weight:750;border-radius:8px;padding:7px;text-align:center}.who strong{display:block;color:var(--ink)}.who small{color:var(--muted)}.grant{text-align:right;font-weight:750;color:var(--ink);white-space:nowrap}.grant small{display:block;color:var(--muted);font-weight:400}
+.detail{border-top:1px solid var(--line);padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.detail h3{margin:0 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}ul{margin:0;padding-left:20px}li{margin:4px 0}.note{background:#f2f6f9;padding:12px;border-radius:8px}.totals{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-weight:650}footer{border-top:1px solid var(--line);margin-top:24px;padding-top:14px;color:var(--muted);font-size:13px}
+.empty{padding:22px;text-align:center;color:var(--muted);background:white;border-radius:10px}
+summary::after{content:"";width:8px;height:8px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg);grid-column:4;grid-row:1}
+details[open] summary::after{transform:rotate(225deg)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+summary:focus-visible{outline-offset:-3px}
+@media(max-width:650px){
+ .toolbar{display:grid;grid-template-columns:minmax(0,1fr)}
+ .detail{grid-template-columns:minmax(0,1fr)}
+ summary{grid-template-columns:36px minmax(0,1fr) 12px;gap:8px;padding:12px}
+ summary::after{grid-column:3}
+ .grant{grid-column:2;text-align:left}
+}
+</style></head><body><main class="wrap">
+<header><h1>Foreningernes ansøgninger og bevillinger</h1><p>Samlet oversigt over ansøgninger samt forslag til udmøntning · Favrskov Kommune</p></header>
+<section class="stats" aria-label="Samlede beløb"><div class="stat"><span>Ansøgt beløb i alt</span><strong>392.533 kr.</strong></div><div class="stat"><span>Bevilliget beløb i alt</span><strong>335.731 kr.</strong></div></section>
+<div class="toolbar"><input id="q" type="search" placeholder="Søg i foreninger, beskrivelser og indhold…" aria-label="Søg i ansøgninger"><select id="filter" aria-label="Filtrer efter bevilling"><option value="all">Alle ansøgninger</option><option value="full">Bevilget samme beløb som ansøgt</option><option value="partial">Delvist bevilget</option><option value="zero">0 kr. bevilget</option></select><select id="sort" aria-label="Sortér"><option value="nr">Sortér: ansøgningsnummer</option><option value="name">Sortér: forening A–Å</option></select></div>
+<p class="hint"><span id="count" role="status">23 ansøgninger</span>. Vælg en række for at se alle poster og bemærkninger.</p>
+<noscript><p>Slå JavaScript til for at se ansøgningerne.</p></noscript>
+<div id="list"></div>
+<footer>Kilde: Favrskov Kommune, “Samlet oversigt over ansøgninger samt forslag til udmøntning” (2 sider). Beløb og formuleringer er gengivet fra oversigten. Hvor beløb ikke fremgår af kildens postliste, står det som “Beløb ikke angivet”.</footer>
+</main><script>
+const rows=[{"nr": 1, "ansøger": "Hinnerup Dartklub", "beskrivelse": "Højne fællesskabet i klubben gennem TV-hjørne", "poster": [["sofa", "7.000 kr."], ["borde", "2.000 kr."], ["Tv", "7.000 kr."], ["akustikplader", "4.000 kr."]], "søgt": "20.000 kr.", "bevilget": "20.000 kr.", "bemærkning": ""}, {"nr": 2, "ansøger": "FBK Hammel Bowlingklub", "beskrivelse": "Nye metale reoler til opbevaring af bowlingkugler", "poster": [["2 stk metalreoler", "21.250 kr."]], "søgt": "20.000 kr.", "bevilget": "20.000 kr.", "bemærkning": ""}, {"nr": 3, "ansøger": "Hadsten Sangforening", "beskrivelse": "Forbedring af klubmiljø", "poster": [["dobbelt kaffemaskine", "5.799 kr."], ["udendørs baldkin", "1.007 kr."]], "søgt": "6.806 kr.", "bevilget": "5.799 kr.", "bemærkning": "Beviling til kaffemaskine. Udendørs baldakin er ikke omfattet."}, {"nr": 4, "ansøger": "KFUM Hammel", "beskrivelse": "Hævet bålsted i bålhus + Orden i sagerne i Spejdercenter Engedal", "poster": [["hævet bålsted", "4.285 kr."], ["skabe", "13.200 kr."]], "søgt": "17.485 kr.", "bevilget": "13.200 kr.", "bemærkning": "Bevilling til skabe. Udstyr til aktiviteter ikke omfattet."}, {"nr": 5, "ansøger": "Hammel Gymnastikforening", "beskrivelse": "Hyggemøbler til Games and Fun", "poster": [["2 stk. caféborde", "10.000 kr."], ["8 stk. stole", "33.600 kr."]], "søgt": "20.000 kr.", "bevilget": "20.000 kr.", "bemærkning": ""}, {"nr": 6, "ansøger": "Søften GF Fodbold", "beskrivelse": "Fælles udeområdet", "poster": [["4 stk. bordbænke sæt", "9.600 kr."], ["4 stk. blomsterkummer", "2.996 kr."], ["jord og planter", "3.000 kr."]], "søgt": "15.596 kr.", "bevilget": "9.600 kr.", "bemærkning": "Bevilling til bordbænkesæt. Kummer og planter falder udenfor."}, {"nr": 7, "ansøger": "Favrskov Rideklub", "beskrivelse": "Fornyelse af udendørsarealer", "poster": [["4 stk. bordbænkesæt", "19.998 kr."]], "søgt": "19.998 kr.", "bevilget": "19.998 kr.", "bemærkning": ""}, {"nr": 8, "ansøger": "DDS Hinnerup Gruppe", "beskrivelse": "Nøgler, madrasser og krus", "poster": [["nøgler", "5.000 kr."], ["madrasser", "10.000 kr."], ["krus og service", "5.000 kr."]], "søgt": "20.000 kr.", "bevilget": "15.000 kr.", "bemærkning": "Bevilling til madrasser, krus og service. Nøgler er ikke omfattet."}, {"nr": 9, "ansøger": "Thorsø Tungelund IF", "beskrivelse": "Udemøbler til nyt depotrum", "poster": [["inventar te-køkken med vask", "10.000 kr."], ["6 stk. bord-bænkesæt", "6.594 kr."], ["kaffemaskine", "3.100 kr."], ["displaykøleskab", "3.700 kr."]], "søgt": "20.000 kr.", "bevilget": "20.000 kr.", "bemærkning": ""}, {"nr": 10, "ansøger": "Hinnerup Rideklub", "beskrivelse": "Forskønnelse af ophold- og udearealer", "poster": [["blomstrende buske", "10.000 kr."], ["mindre træer", "7.000 kr."], ["jord,plantning og materialer", "3.000 kr."]], "søgt": "20.000 kr.", "bevilget": "0 kr.", "bemærkning": ""}, {"nr": 11, "ansøger": "Nielstrup Voldum Ungdoms- og idrætsforening", "beskrivelse": "Fremtidens klubhus", "poster": [["borde, stole (evt. loungemøbler)", "Beløb ikke angivet"], ["komfur", "Beløb ikke angivet"]], "søgt": "20.000 kr.", "bevilget": "20.000 kr.", "bemærkning": ""}, {"nr": 12, "ansøger": "Hinnerup Bokseklub", "beskrivelse": "Lydanlæg sam digitale ure", "poster": [["soundbox 4", "7.999 kr."], ["oplader", "499 kr."], ["2 stk. digitale træningsure", "5.590 kr."]], "søgt": "14.088 kr.", "bevilget": "8.498 kr.", "bemærkning": "Bevilling til soundbox og oplader. Træningsure er ikke omfattet."}, {"nr": 13, "ansøger": "DDS Gudenå Gruppe", "beskrivelse": "Bord/bænkesæt og trangia til spejderhytte", "poster": [["4 stk. bord-bænkesæt", "8.975 kr."], ["2 stk. kaffemaskiner", "4.398 kr."], ["4 stk. trangiasæt", "6.196 kr."]], "søgt": "19.569 kr.", "bevilget": "13.373 kr.", "bemærkning": "Bevilling til bordbænkesæt og kaffemaskiner. Trangiasæt er ikke omfattet."}, {"nr": 14, "ansøger": "Korsholm IF", "beskrivelse": "Back to the Future – KIF’s klubhus rykker ind i nutiden", "poster": [["5 stk. borde", "5.000 kr."], ["16 stk. stole", "5.000 kr."], ["lamper over borde og bar", "2.000 kr."], ["udsmykning", "1.000 kr."], ["elektronisk dartskive", "4.000 kr."], ["brætspil og reol til opbevaring af spil", "1.500 kr."], ["klubflag og banner", "1.500 kr."]], "søgt": "20.000 kr.", "bevilget": "20.000 kr.", "bemærkning": ""}, {"nr": 15, "ansøger": "Hammel Tennis og Padel Klub", "beskrivelse": "Uderum til tennis og padelbaner", "poster": [["3 stk. bord-bænkesæt", "Beløb ikke angivet"], ["stole og bord (mobile)", "Beløb ikke angivet"]], "søgt": "20.000 kr.", "bevilget": "20.000 kr.", "bemærkning": ""}, {"nr": 16, "ansøger": "DCH Hinnerup", "beskrivelse": "Gør vort klubhus pænere", "poster": [["11 stk. voksdug", "5.500 kr."]], "søgt": "5.500 kr.", "bevilget": "5.500 kr.", "bemærkning": ""}, {"nr": 17, "ansøger": "Favrskov Taekwondo Klub", "beskrivelse": "Inventar til klublokale", "poster": [["2 stk. sofaer", "8.000 kr."], ["2 stk. stole", "2.000 kr."]], "søgt": "10.000 kr.", "bevilget": "10.000 kr.", "bemærkning": ""}, {"nr": 18, "ansøger": "Børneklubben Stjerneklubben", "beskrivelse": "Aktivitetsforbedringer", "poster": [["2 stk. skabe til opbevaring og leg/bevægelse", "5.988 kr."], ["4 stk. akustik opslagstavler", "4.180 kr."], ["magnethule", "3.599 kr."], ["2 stk. magnetbue", "2.120 kr."], ["legetøj, tæpper og spil", "4.000 kr."]], "søgt": "18.897 kr.", "bevilget": "10.168 kr.", "bemærkning": "Bevilling til skabe og akustikopslagstavne. Øvrige falder udenfor."}, {"nr": 19, "ansøger": "Grundfør Ungdoms- og Idrætsforening", "beskrivelse": "Opfriskning af Medborgerhuset i Grundfør", "poster": [["20 stk. stole", "10.000 kr."], ["bordtennisplader og filt til billardbord", "5.000 kr."], ["emhætte", "5.000 kr."], ["sofa og bord", "5.000 kr."]], "søgt": "20.000 kr.", "bevilget": "20.000 kr.", "bemærkning": ""}, {"nr": 20, "ansøger": "Hammel Golf Klub", "beskrivelse": "Loungemøbler til hyggehjørne for junior- og ungdomspillere", "poster": [["3 personers sofa", "11.497 kr."], ["2 personers sofa", "6.998 kr."]], "søgt": "18.495 kr.", "bevilget": "18.495 kr.", "bemærkning": ""}, {"nr": 21, "ansøger": "HØST IF", "beskrivelse": "Nyt unge-miljø og klublokale i HØST IF", "poster": [["hjørnesofa", "10.900 kr."], ["bordfodbold", "7.700 kr."], ["brætspil", "1.439 kr."]], "søgt": "20.000 kr.", "bevilget": "20.000 kr.", "bemærkning": ""}, {"nr": 22, "ansøger": "Hammel Cykle Klub", "beskrivelse": "Sammenhold og tilhørsforhold", "poster": [["oppustelig eventtelt", "23.500 kr."], ["pokalskabe", "3.500 kr."]], "søgt": "20.000 kr.", "bevilget": "20.000 kr.", "bemærkning": ""}, {"nr": 23, "ansøger": "Houlbjerg Laurbjerg IF", "beskrivelse": "Forskønnelse og indretning af klublokale", "poster": [["4 stk. rammer til fodboldtrøjer", "1.600 kr."], ["40 stk. rammer til holdfoto", "1.000 kr."]], "søgt": "6.100 kr.", "bevilget": "6.100 kr.", "bemærkning": ""}];
+const list=document.getElementById('list'), q=document.getElementById('q'), filter=document.getElementById('filter'), sort=document.getElementById('sort'), count=document.getElementById('count');
+function money(s){return s.replace(/\s/g,'').replace('kr.','')}
+function render(){
+ let term=q.value.trim().toLocaleLowerCase('da'), f=filter.value;
+ let items=rows.filter(r=>{
+  let text=[r.ansøger,r.beskrivelse,r.bemærkning,...r.poster.flat()].join(' ').toLocaleLowerCase('da');
+  let kind=money(r.søgt)===money(r.bevilget)?'full':r.bevilget==='0 kr.'?'zero':'partial';
+  return text.includes(term)&&(f==='all'||f===kind);
+ });
+ items.sort((a,b)=>sort.value==='name'?a.ansøger.localeCompare(b.ansøger,'da'):a.nr-b.nr);
+ count.textContent=items.length === 1 ? '1 ansøgning' : items.length + ' ansøgninger';
+ if(!items.length){list.innerHTML='<div class="empty">Ingen ansøgninger matcher søgningen.</div>';return}
+ list.innerHTML=items.map(r=>`<details class="entry"><summary><span class="num">${r.nr}</span><span class="who"><strong>${esc(r.ansøger)}</strong><small>${esc(r.beskrivelse)}</small></span><span class="grant">${esc(r.bevilget)}<small>bevilget · ${esc(r.søgt)} søgt</small></span></summary><div class="detail"><section><h3>Der søges til</h3><ul>${r.poster.map(p=>`<li>${esc(p[0])} <strong>— ${esc(p[1])}</strong></li>`).join('')}</ul><div class="totals"><span>Ansøgt: ${esc(r.søgt)}</span><span>Udmøntning: ${esc(r.bevilget)}</span></div></section><section><h3>Bemærkninger</h3><div class="note">${r.bemærkning?esc(r.bemærkning):'Ingen bemærkninger angivet i oversigten.'}</div></section></div></details>`).join('');
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+[q,filter,sort].forEach(el=>el.addEventListener(el===q?'input':'change',render));render();
+</script>
+<script>
+(function () {
+  if (window.parent === window) return;
+
+  const wrap = document.querySelector('.wrap');
+  let lastHeight = 0;
+  let lastWidth = 0;
+  let scheduled = false;
+
+  function measure() {
+    scheduled = false;
+    const top = wrap.getBoundingClientRect().top;
+    let bottom = 0;
+
+    for (const child of wrap.children) {
+      if (getComputedStyle(child).display === 'none') continue;
+      bottom = Math.max(bottom, child.getBoundingClientRect().bottom - top);
+    }
+
+    const height = Math.ceil(bottom + parseFloat(getComputedStyle(wrap).paddingBottom));
+    if (height > 0 && height !== lastHeight) {
+      lastHeight = height;
+      window.parent.postMessage({type: 'foreningsansoegninger:resize', height}, '*');
+    }
+  }
+
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(measure);
+  }
+
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      const width = wrap.clientWidth;
+      if (width === lastWidth) return;
+      lastWidth = width;
+      schedule();
+    }).observe(wrap);
+  } else {
+    window.addEventListener('resize', schedule);
+  }
+
+  new MutationObserver(schedule).observe(wrap, {
+    childList: true,
+    subtree: true,
+    characterData: true
+  });
+  wrap.addEventListener('toggle', schedule, true);
+  window.addEventListener('load', schedule);
+  if (document.fonts) document.fonts.ready.then(schedule);
+  schedule();
+})();
+</script>
+</body>
+</html>
