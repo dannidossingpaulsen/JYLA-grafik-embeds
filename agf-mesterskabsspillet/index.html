@@ -11,7 +11,10 @@
 .hero::before,.hero::after{content:"";position:absolute;border:1px solid #ffffff36;pointer-events:none}.hero::before{width:186px;height:110%;right:9%;top:-5%;transform:rotate(-22deg)}.hero::after{width:120px;height:120px;border-radius:50%;right:calc(9% + 34px);top:35%}
 .hero>*{position:relative;z-index:1}.label{margin:0 0 8px;font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800}h1{font-size:clamp(1.9rem,5vw,3.8rem);line-height:1.04;letter-spacing:-.045em;margin:0;max-width:12em}.intro{max-width:46ch;margin:12px 0 0}.stats{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:18px;font-size:.92rem}.stats strong{font-size:1.25rem}
 .board{margin:14px 0;background:#fff;padding:14px 16px;border-radius:12px;border-left:5px solid var(--blue);position:relative;overflow:hidden}.board[data-state=in]{background:#e5f4eb;border-color:var(--green)}.board[data-state=out]{background:#fbecef;border-color:var(--red)}h2{font-size:1.22rem;margin:0 0 6px}.board p{margin:0}.board h2,.board p{position:relative;z-index:1}
-.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}.panel{min-width:0;background:#fff;border-radius:12px;padding:10px}.tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.hint,small,.notes{font-size:.82rem;color:#334155}.hint{margin:5px 0}.round{border:1px solid var(--line);border-radius:9px;margin:0 0 7px;overflow:hidden}.round summary{cursor:pointer;background:var(--pale);padding:8px 10px;font-weight:750}.round summary small{float:right}.round[open] summary{border-bottom:1px solid var(--line)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}.panel{min-width:0;background:#fff;border-radius:12px;padding:10px}.tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.hint,small,.notes{font-size:.82rem;color:#334155}.hint{margin:5px 0}.round{border:1px solid var(--line);border-radius:0 0 9px 9px;overflow:hidden}
+.round-nav{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:6px;background:var(--pale);border:1px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0;padding:6px;text-align:center}
+.round-nav button{font-size:1.2rem;line-height:1}.round-nav button[aria-disabled=true]{opacity:.45;cursor:default}
+.round-heading{font-size:.9rem;font-weight:750;margin:0}.round-heading small{display:block;font-weight:500}
 .match{padding:7px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px;border-bottom:1px solid var(--line)}.match:last-child{border-bottom:0}.match.agf{background:#dfe9f6;border-left:3px solid var(--blue);padding-left:4px}.teams{font-size:.84rem;line-height:1.2}.teams span{display:block}.teams span+span{margin-top:3px}.teams strong{font-weight:850}.choices{display:flex;align-items:center;gap:3px}
 button{color:#000;background:#fff;border:1px solid #91a6bc;border-radius:6px;padding:6px 8px;cursor:pointer;font:inherit;font-size:.82rem;font-weight:700;min-height:36px}button:hover{background:#eef5ff}button[aria-pressed=true],.primary{background:var(--blue);color:white;border-color:var(--blue)}.primary:hover{background:var(--navy)}.pick{min-width:35px;padding:4px}.score{min-width:43px;padding:4px;font-variant-numeric:tabular-nums} :focus-visible{outline:3px solid #0865b8;outline-offset:2px}.fixed{font-size:.82rem;font-weight:750}.club{white-space:normal}
 table{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:6px 5px}th.club, td.club{text-align:left}thead{background:var(--blue);color:white}tbody tr{border-bottom:1px solid var(--line)}tbody tr:nth-child(even){background:#f4f7fa}tbody tr.agf{background:#dfe9f6;font-weight:850}tbody tr.cut{border-bottom:3px solid var(--blue)}tbody tr.tie-cut{background:#fff3dc}.notes{margin:10px 0}.notes a{color:var(--blue)}.pos{width:2em}.goal{white-space:nowrap} .mobile-table{display:inline-block;margin-top:8px}
@@ -41,6 +44,11 @@ dialog{border:1px solid var(--line);border-radius:14px;color:var(--navy);max-wid
 <p class="hint"><strong>Fem AGF-sejre sikrer top 6.</strong></p>
 <p class="hint">1 = hjemmesejr · X = uafgjort · 2 = udesejr.<br>Brug målknappen, hvis du vil sætte den præcise score.</p>
 <div class="tools"><button id="sweep" class="primary" type="button">Lad AGF vinde alle fem</button><button id="draws" type="button">Sæt resten til X</button><button id="reset" type="button">Nulstil</button></div>
+<div class="round-nav" role="group" aria-label="Vælg spillerunde">
+<button id="previous-round" type="button" aria-label="Forrige runde" aria-controls="fixtures">←</button>
+<p class="round-heading" aria-live="polite" aria-atomic="true"><span id="round-name"></span><small id="round-meta"></small></p>
+<button id="next-round" type="button" aria-label="Næste runde" aria-controls="fixtures">→</button>
+</div>
 <div id="fixtures"></div>
 <button id="bottom-table" class="mobile-table" type="button">Se stillingen</button>
 </section>
@@ -107,15 +115,12 @@ function standings() {
   return rows.sort(compare);
 }
 const matchRows = new Map();
-const roundCounts = new Map();
 const fixtures = $('fixtures');
-for (const [index, round] of rounds.entries()) {
-  const detail = document.createElement('details');
-  detail.className = 'round';
-  detail.open = index===1 || (index===0 && !winterResult);
-  detail.innerHTML = '<summary><span></span><small></small></summary>';
-  detail.querySelector('summary span').textContent = round.label + ' · ' + round.date;
-  roundCounts.set(round, detail.querySelector('small'));
+const roundPanels = [];
+let roundIndex = winterResult ? 1 : 0;
+for (const round of rounds) {
+  const panel = document.createElement('div');
+  panel.className = 'round';
   for (const match of round.matches) {
     const row = document.createElement('div');
     row.className = 'match' + (isAgf(match) ? ' agf' : '');
@@ -152,9 +157,10 @@ for (const [index, round] of rounds.entries()) {
       row.append(controls);
       matchRows.set(match,row);
     }
-    detail.append(row);
+    panel.append(row);
   }
-  fixtures.append(detail);
+  roundPanels.push(panel);
+  fixtures.append(panel);
 }
 const dialog = $('score-dialog');
 let editing;
@@ -200,6 +206,26 @@ function animate(state) {
     }
   }
 }
+function renderRound() {
+  const round = rounds[roundIndex];
+  const available = round.matches.filter(match => !match.fixed);
+  const progress = available.length ? available.filter(result).length+'/'+available.length+' tippet' : 'Spillet';
+  $('round-name').textContent = round.label;
+  $('round-meta').textContent = round.date + ' · ' + progress;
+  roundPanels.forEach((panel,index) => {panel.hidden = index !== roundIndex;});
+  $('previous-round').setAttribute('aria-disabled',String(roundIndex === 0));
+  $('next-round').setAttribute('aria-disabled',String(roundIndex === rounds.length-1));
+}
+
+function moveRound(direction) {
+  const next = roundIndex + direction;
+  if (next < 0 || next >= rounds.length) return;
+  roundIndex = next;
+  renderRound();
+}
+
+$('previous-round').onclick = () => moveRound(-1);
+$('next-round').onclick = () => moveRound(1);
 function render() {
   for (const [match,row] of matchRows) {
     const score = result(match);
@@ -210,10 +236,7 @@ function render() {
     button.textContent = score ? score.join('–') : 'Mål';
     button.setAttribute('aria-label','Sæt mål'+(score ? ', '+score.join(' mod ') : ''));
   }
-  for (const [round,count] of roundCounts) {
-    const available = round.matches.filter(match => !match.fixed);
-    count.textContent = available.length ? available.filter(result).length+'/'+available.length : 'Spillet';
-  }
+  renderRound();
   const rows = standings();
   const remaining = playable.length-tips.size;
   const agf = rows.find(row=>row.id==='AGF');
@@ -296,10 +319,9 @@ render();
   }
   if (window.MutationObserver) {
     new MutationObserver(schedule).observe(wrap, {
-      childList:true, subtree:true, characterData:true
+      childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:['hidden']
     });
   }
-  wrap.addEventListener('toggle', schedule, true);
   wrap.addEventListener('animationend', schedule);
   window.addEventListener('load', schedule);
   if (document.fonts) document.fonts.ready.then(schedule);
