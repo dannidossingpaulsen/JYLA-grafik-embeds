@@ -1,0 +1,92 @@
+<!doctype html><html lang="da"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hvor har aarhusianerne rødder?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Arial,sans-serif;font-variant-numeric:tabular-nums;--blue:#023b7e;--line:#cbd6df;color:#000}
+.wrap{position:relative;max-width:780px;background:#e9eef2;margin:auto;padding:clamp(12px,3.8vw,26px)}
+h1{font-size:clamp(23px,5vw,32px);line-height:1.08;letter-spacing:-.7px;margin:6px 0 10px}
+em{font:700 12px Arial;letter-spacing:1.5px;color:var(--blue);text-transform:uppercase}
+p{margin:8px 0 15px}label,footer,small{font-size:14px}footer{margin-top:16px;color:#374958}a{color:var(--blue)}
+select,button,input{font:inherit;color:inherit;min-height:44px;border:1px solid #9aafbf;border-radius:6px;background:white;padding:8px;width:100%;min-width:0}
+select,button,summary,input[type=range]{cursor:pointer}select{font-size:16px;margin-top:3px}button{color:var(--blue);font-weight:bold;border-color:var(--blue)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}label{min-width:0;font-weight:bold}
+.card{background:white;border-radius:9px;padding:12px}summary{font-weight:bold;color:var(--blue);padding:11px 0}details{font-size:14px;margin-top:6px}details p{margin:0 0 6px}
+b,strong{color:var(--blue)}.row{display:grid;grid-template-columns:1fr 56px 56px 62px;align-items:center;text-align:right;font-size:15px;gap:5px;padding:9px 0;border-bottom:1px solid #dae2e9}
+.row span:first-child{text-align:left;overflow-wrap:anywhere}.head{font-size:13px;font-weight:bold;color:#425669}
+.track{grid-column:1/-1;background:#edf2f6;height:7px;position:relative}.track div{background:var(--blue);height:100%}.track i{position:absolute;background:#cf600c;top:-2px;height:11px;width:3px;transform:translateX(-1px)}
+#more{margin-top:12px}.key{display:inline-block;width:17px;border-top:4px solid var(--blue);vertical-align:middle;margin-right:5px}.other{border-top:3px dashed #a54806}
+svg{display:block;width:100%;touch-action:pan-y}input[type=range]{accent-color:var(--blue);padding:0;margin:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:14px}.stats strong{font-size:clamp(23px,5vw,31px);display:block}.stats div+div strong{color:#a54806}
+table{width:100%;text-align:right;border-collapse:collapse}td,th{padding:5px 2px;border-bottom:1px solid var(--line)}
+@media(max-width:450px){.controls{grid-template-columns:1fr}.row{grid-template-columns:1fr 44px 44px 49px;font-size:13px;gap:3px}.head{font-size:12px}.card{padding:10px}}
+</style>
+<main class="wrap"><em>Aarhus Kommune · 2016 og 2026</em><h1>Hvor har aarhusianerne rødder?</h1>
+<p>Se de 20 største oprindelseslande blandt indvandrere og efterkommere i Aarhus Kommune. Skift gruppe eller år for at ændre ranglisten.</p>
+<div class="controls"><label>Vis<select id="group"><option>Begge grupper</option><option>Indvandrere</option><option>Efterkommere</option></select></label><label>Sortér efter<select id="order"><option>Flest i 2026</option><option>Flest i 2016</option><option>Størst fremgang</option><option>Størst tilbagegang</option></select></label></div>
+<div class="card"><small><span class="key"></span>2026 &nbsp; <span style="border-left:3px solid #cf600c;padding-left:5px">2016</span> &nbsp; · &nbsp; Antal personer</small>
+<div class="row head"><span>Oprindelsesland</span><span>2016</span><span>2026</span><span>Forskel</span></div>
+<div id="list"></div><button id="more" aria-expanded="false">Vis alle 20</button></div>
+<details><summary>Hvem tæller med?</summary><p>Indvandrere er født i udlandet, efterkommere i Danmark. Som hovedregel har ingen af deres forældre både dansk statsborgerskab og fødested i Danmark. Oprindelseslandet følger normalt morens fødeland, når begge forældre er kendt. Det kan derfor afvige fra personens eget fødeland og statsborgerskab.</p><p>Forskellen viser ændringen i antallet af bosatte fra 1. januar 2016 til 1. januar 2026. Hver sortering udvælger sin egen top 20. Søjlerne bruger samme skala inden for den valgte liste.</p></details>
+<footer>Kilde · Danmarks Statistik, <a href="https://www.statistikbanken.dk/FOLK1C" target="_blank" rel="noopener">FOLK1C</a>. Beregninger af Din Avis.</footer></main>
+<script>
+const data={"Danmark": [0, 0, 0, 0], "Albanien": [25, 5, 71, 8], "Andorra": [0, 0, 0, 0], "Belarus": [43, 13, 76, 16], "Belgien": [116, 4, 163, 4], "Bosnien-Hercegovina": [383, 108, 380, 345], "Bulgarien": [597, 23, 616, 69], "Cypern": [16, 3, 25, 3], "DDR": [0, 0, 0, 0], "Estland": [151, 8, 104, 13], "Finland": [196, 30, 225, 38], "Frankrig": [383, 11, 553, 34], "Grækenland": [143, 7, 274, 26], "Irland": [113, 6, 156, 7], "Island": [583, 98, 599, 98], "Italien": [503, 17, 840, 48], "Jugoslavien": [90, 43, 82, 76], "Jugoslavien, Forbundsrepublikken": [21, 5, 17, 24], "Kosovo": [12, 5, 31, 50], "Kroatien": [54, 7, 158, 15], "Letland": [314, 10, 311, 32], "Liechtenstein": [0, 0, 1, 0], "Litauen": [597, 39, 535, 79], "Luxembourg": [14, 2, 25, 4], "Malta": [2, 0, 6, 0], "Moldova": [17, 9, 136, 17], "Monaco": [0, 0, 0, 0], "Montenegro": [1, 0, 2, 3], "Nederlandene": [332, 24, 451, 95], "Nordirland": [0, 0, 0, 0], "Nordmakedonien": [15, 5, 24, 7], "Norge": [1232, 77, 1241, 96], "Polen": [1914, 287, 2258, 322], "Portugal": [126, 6, 335, 16], "Rumænien": [1705, 138, 2272, 381], "Rusland": [321, 39, 532, 68], "San Marino": [0, 0, 2, 0], "Schweiz": [92, 7, 110, 13], "Serbien": [22, 5, 49, 18], "Serbien og Montenegro": [4, 1, 4, 8], "Slovakiet": [162, 6, 371, 12], "Slovenien": [20, 1, 31, 3], "Sovjetunionen": [78, 14, 59, 10], "Spanien": [515, 20, 792, 38], "Storbritannien": [834, 79, 983, 115], "Sverige": [617, 92, 622, 113], "Tjekkiet": [112, 4, 194, 8], "Tjekkoslovakiet": [59, 4, 40, 4], "Tyrkiet": [2137, 2246, 2107, 2240], "Tyskland": [1800, 223, 2387, 375], "Ukraine": [194, 44, 2820, 115], "Ungarn": [298, 12, 806, 33], "Vatikanstaten": [0, 0, 0, 0], "Østrig": [97, 8, 131, 18], "Europa uoplyst": [2, 1, 1, 0], "Algeriet": [97, 71, 111, 77], "Angola": [11, 2, 17, 0], "Benin": [4, 0, 5, 0], "Botswana": [0, 1, 3, 3], "Burkina Faso": [1, 0, 0, 0], "Burundi": [25, 14, 41, 22], "Cameroun": [59, 14, 55, 21], "Centralafrikanske Republik": [12, 0, 6, 2], "Comorerne": [4, 6, 6, 8], "Congo, Demokratiske Republik": [124, 26, 295, 110], "Congo, Republikken": [60, 14, 12, 2], "Djibouti": [4, 8, 2, 12], "Egypten": [125, 41, 174, 50], "Elfenbenskysten": [26, 9, 29, 9], "Eritrea": [106, 28, 254, 111], "Eswatini": [1, 0, 0, 0], "Etiopien": [169, 82, 212, 102], "Gabon": [0, 0, 0, 0], "Gambia": [55, 16, 44, 23], "Ghana": [123, 31, 136, 38], "Guinea": [7, 1, 8, 1], "Guinea-Bissau": [7, 0, 4, 0], "Kap Verde": [3, 0, 9, 0], "Kenya": [72, 13, 120, 33], "Lesotho": [1, 0, 3, 1], "Liberia": [2, 0, 13, 1], "Libyen": [38, 25, 37, 30], "Madagaskar": [1, 0, 5, 1], "Malawi": [3, 0, 4, 0], "Mali": [1, 3, 4, 3], "Marokko": [321, 298, 386, 360], "Mauretanien": [3, 7, 3, 7], "Mauritius": [9, 2, 9, 0], "Mozambique": [9, 1, 15, 1], "Namibia": [3, 4, 5, 4], "Niger": [2, 0, 1, 1], "Nigeria": [43, 6, 69, 13], "Reunion": [0, 0, 0, 0], "Rwanda": [13, 1, 25, 6], "Sao Tome og Principe": [0, 0, 0, 0], "Senegal": [9, 3, 14, 0], "Seychellerne": [0, 0, 1, 0], "Sierra Leone": [11, 5, 9, 7], "Skt. Helena": [0, 0, 0, 0], "Somalia": [2279, 2096, 2434, 2622], "Spanske besiddelser i Afrika": [0, 0, 0, 0], "Sudan": [43, 19, 42, 31], "Sydafrika": [95, 13, 131, 12], "Sydsudan": [0, 0, 7, 5], "Sydvestafrika": [0, 0, 0, 0], "Tanzania": [55, 1, 62, 8], "Tchad": [0, 0, 0, 0], "Togo": [6, 4, 9, 3], "Tunesien": [106, 68, 147, 84], "Uganda": [110, 23, 114, 19], "Zambia": [41, 9, 55, 11], "Zimbabwe": [22, 2, 27, 5], "Ækvatorialguinea": [0, 0, 1, 0], "Afrika uoplyst": [6, 5, 4, 2], "Canada": [169, 16, 161, 13], "USA": [555, 58, 744, 65], "Nordamerika uoplyst": [0, 0, 0, 0], "Antigua og Barbuda": [0, 0, 0, 0], "Argentina": [71, 8, 646, 25], "Aruba": [0, 0, 0, 0], "Bahamas": [0, 0, 1, 0], "Barbados": [2, 0, 2, 0], "Belize": [2, 3, 2, 4], "Bermuda": [0, 0, 0, 0], "Bolivia": [8, 1, 17, 0], "Brasilien": [179, 3, 381, 22], "Britisk Vestindien": [0, 0, 0, 0], "Chile": [140, 28, 206, 33], "Colombia": [75, 13, 175, 25], "Costa Rica": [12, 0, 16, 0], "Cuba": [36, 1, 43, 4], "Curacao": [0, 0, 0, 0], "Dominica": [0, 0, 0, 0], "Dominikanske Republik": [6, 0, 19, 1], "Ecuador": [21, 2, 57, 4], "El Salvador": [5, 0, 9, 0], "Falklandsøerne": [0, 0, 0, 0], "Fransk Guyana": [0, 0, 0, 0], "Fransk Vestindien": [0, 0, 0, 0], "Grenada": [0, 0, 0, 0], "Guadeloupe": [0, 0, 0, 0], "Guatemala": [8, 0, 7, 2], "Guyana": [4, 1, 4, 0], "Haiti": [5, 5, 3, 8], "Honduras": [4, 0, 12, 0], "Jamaica": [11, 0, 8, 0], "Martinique": [0, 0, 0, 0], "Mexico": [80, 6, 167, 6], "Nauru": [0, 0, 0, 0], "Nederlandske Antiller": [0, 0, 0, 0], "Nicaragua": [14, 0, 14, 1], "Panama": [4, 0, 9, 1], "Paraguay": [2, 0, 9, 0], "Peru": [58, 4, 76, 4], "Puerto Rico": [0, 0, 0, 0], "Skt. Kitts og Nevis": [0, 0, 0, 0], "Skt. Lucia": [2, 0, 1, 0], "Skt. Vincent og Grenadinerne": [0, 0, 0, 0], "Surinam": [0, 0, 0, 0], "Trinidad og Tobago": [5, 0, 6, 1], "Uruguay": [9, 3, 24, 5], "Venezuela": [46, 1, 124, 8], "Vestindiske Øer": [1, 0, 0, 0], "Syd- og Mellemamerika uoplyst": [0, 0, 2, 0], "Abu Dhabi": [0, 0, 0, 0], "Afghanistan": [1384, 536, 1763, 970], "Armenien": [32, 10, 39, 16], "Aserbajdsjan": [20, 19, 35, 24], "Bahrain": [1, 2, 3, 2], "Bangladesh": [14, 3, 611, 33], "Bhutan": [3, 0, 9, 1], "Brunei": [1, 0, 1, 0], "Cambodja": [9, 1, 5, 1], "Dubai": [0, 0, 0, 0], "Filippinerne": [288, 19, 343, 52], "Forenede Arabiske Emirater": [7, 26, 25, 35], "Gaza": [0, 0, 2, 0], "Georgien": [18, 2, 20, 4], "Hongkong": [0, 0, 0, 0], "Indien": [668, 78, 1414, 187], "Indokina": [0, 0, 0, 0], "Indonesien": [60, 6, 114, 13], "Irak": [2470, 1166, 2543, 1545], "Iran": [1880, 550, 2879, 621], "Israel": [122, 32, 143, 36], "Japan": [157, 10, 184, 12], "Jordan": [41, 33, 57, 54], "Kasakhstan": [18, 2, 25, 4], "Kina": [803, 134, 1190, 183], "Kirgisistan": [10, 1, 7, 1], "Kuwait": [418, 435, 423, 486], "Laos": [4, 0, 5, 3], "Libanon": [2266, 2666, 2351, 2865], "Macao": [0, 0, 0, 0], "Malaysia": [23, 3, 45, 2], "Maldiverne": [0, 0, 0, 0], "Mellemøsten uoplyst": [89, 3, 89, 15], "Mongoliet": [2, 0, 2, 0], "Myanmar": [21, 6, 47, 13], "Nepal": [29, 3, 185, 8], "Nordkorea": [5, 1, 10, 3], "Nordyemen": [0, 0, 0, 0], "Oman": [1, 0, 3, 0], "Pakistan": [205, 115, 460, 162], "Palæstina": [0, 0, 3, 2], "Qatar": [2, 7, 1, 4], "Saudi-Arabien": [15, 23, 35, 32], "Sikkim": [0, 0, 0, 0], "Singapore": [38, 1, 48, 1], "Sri Lanka": [319, 331, 401, 629], "Sydkorea": [62, 38, 63, 68], "Syrien": [981, 395, 2124, 809], "Tadsjikistan": [3, 0, 10, 1], "Taiwan": [20, 2, 34, 7], "Thailand": [557, 44, 625, 76], "Trucial Oman": [0, 0, 0, 0], "Turkmenistan": [5, 1, 5, 1], "Usbekistan": [49, 25, 64, 38], "Vestbredden": [0, 0, 1, 1], "Vestbredden og Gaza": [0, 0, 0, 0], "Vietnam": [1503, 1030, 1523, 1174], "Yemen": [13, 10, 17, 12], "Østjerusalem": [0, 0, 0, 0], "Asien uoplyst": [1, 0, 6, 5], "Australien": [208, 5, 206, 4], "Cookøerne": [0, 0, 0, 0], "Fiji": [2, 0, 1, 0], "Franske besiddelser i Stillehavet": [0, 0, 0, 0], "Kiribati": [0, 0, 0, 1], "Marshalløerne": [0, 0, 0, 0], "New Zealand": [64, 4, 65, 3], "Papua Ny Guinea": [0, 0, 1, 0], "Salomonøerne": [0, 0, 0, 0], "Samoa": [3, 0, 0, 0], "Tonga": [0, 0, 1, 0], "Tuvalu": [0, 0, 0, 0], "Vanuatu": [0, 0, 0, 0], "Østtimor": [0, 0, 0, 0], "Øer i Stillehavet": [0, 0, 1, 0], "Statsløs": [61, 22, 28, 10], "Uoplyst": [50, 14, 43, 11]}, el=id=>document.getElementById(id),fmt=n=>n.toLocaleString('da-DK');
+let expanded=false;
+function draw(){
+ const g=el('group').selectedIndex,o=el('order').selectedIndex;
+ const values=Object.entries(data).filter(([c])=>!c.toLowerCase().includes('uoplyst')).map(([c,v])=>{
+ const a=g?v[g-1]:v[0]+v[1],b=g?v[g+1]:v[2]+v[3];return {c,a,b,d:b-a,s:[b,a,b-a,a-b][o]}
+ }).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||a.c.localeCompare(b.c,'da')).slice(0,20);
+ const max=Math.max(...values.flatMap(x=>[x.a,x.b]));
+ el('list').innerHTML=values.slice(0,expanded?20:10).map(({c,a,b,d},i)=>`<div class="row"><span>${i+1}. ${c}</span><span>${fmt(a)}</span><b>${fmt(b)}</b><span>${d>0?'+':''}${fmt(d)}</span><div class="track"><div style="width:${100*b/max}%"></div>${a?'<i style="left:'+100*a/max+'%"></i>':''}</div></div>`).join('');
+ el('more').textContent=expanded?'Vis kun de første 10':'Vis alle '+values.length;el('more').setAttribute('aria-expanded',expanded);el('more').hidden=values.length<=10
+}
+el('more').onclick=()=>{expanded=!expanded;draw()};el('group').onchange=el('order').onchange=draw;draw()
+</script>
+<script>
+(function () {
+  var wrap = document.querySelector('.wrap');
+  if (!wrap || window.parent === window) return;
+  var lastHeight = 0, lastWidth = 0, scheduled = false;
+  function measure() {
+    scheduled = false;
+    var bottom = 0;
+    for (var i = 0; i < wrap.children.length; i++) {
+      var el = wrap.children[i];
+      if (getComputedStyle(el).display === 'none') continue;
+      bottom = Math.max(bottom, el.offsetTop + el.offsetHeight);
+    }
+    var style = getComputedStyle(wrap);
+    var height = Math.ceil(bottom + parseFloat(style.paddingBottom || '0'));
+    if (height > 0 && height !== lastHeight) {
+      lastHeight = height;
+      window.parent.postMessage(
+        {type:'aarhus-lande26:resize', height:height}, '*');
+    }
+  }
+  function schedule() {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(measure);
+    }
+  }
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      var width = wrap.clientWidth;
+      if (width !== lastWidth) {
+        lastWidth = width;
+        schedule();
+      }
+    }).observe(wrap);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(schedule).observe(wrap,
+      {childList:true, subtree:true, characterData:true});
+  }
+  window.addEventListener('load', schedule);
+  if (document.fonts && document.fonts.ready)
+    document.fonts.ready.then(schedule);
+  wrap.addEventListener('toggle',schedule,true);
+  window.addEventListener('message',function(e){
+    if(e.source===parent && e.data==='aarhus-lande26:ready'){lastHeight=0;schedule()}
+  });
+  schedule();
+})();
+</script></html>
