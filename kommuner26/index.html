@@ -1,0 +1,96 @@
+<!doctype html><html lang="da"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hvor stor er andelen i din kommune?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Arial,sans-serif;font-variant-numeric:tabular-nums;--blue:#023b7e;--line:#cbd6df;color:#000}
+.wrap{position:relative;max-width:780px;background:#e9eef2;margin:auto;padding:clamp(12px,3.8vw,26px)}
+h1{font-size:clamp(23px,5vw,32px);line-height:1.08;letter-spacing:-.7px;margin:6px 0 10px}
+em{font:700 12px Arial;letter-spacing:1.5px;color:var(--blue);text-transform:uppercase}
+p{margin:8px 0 15px}label,footer,small{font-size:14px}footer{margin-top:16px;color:#374958}a{color:var(--blue)}
+select,button,input{font:inherit;color:inherit;min-height:44px;border:1px solid #9aafbf;border-radius:6px;background:white;padding:8px;width:100%;min-width:0}
+select,button,summary,input[type=range]{cursor:pointer}select{font-size:16px;margin-top:3px}button{color:var(--blue);font-weight:bold;border-color:var(--blue)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}label{min-width:0;font-weight:bold}
+.card{background:white;border-radius:9px;padding:12px}summary{font-weight:bold;color:var(--blue);padding:11px 0}details{font-size:14px;margin-top:6px}details p{margin:0 0 6px}
+b,strong{color:var(--blue)}.row{display:grid;grid-template-columns:1fr 56px 56px 62px;align-items:center;text-align:right;font-size:15px;gap:5px;padding:9px 0;border-bottom:1px solid #dae2e9}
+.row span:first-child{text-align:left;overflow-wrap:anywhere}.head{font-size:13px;font-weight:bold;color:#425669}
+.track{grid-column:1/-1;background:#edf2f6;height:7px;position:relative}.track div{background:var(--blue);height:100%}.track i{position:absolute;background:#cf600c;top:-2px;height:11px;width:3px;transform:translateX(-1px)}
+#more{margin-top:12px}.key{display:inline-block;width:17px;border-top:4px solid var(--blue);vertical-align:middle;margin-right:5px}.other{border-top:3px dashed #a54806}
+svg{display:block;width:100%;touch-action:pan-y}input[type=range]{accent-color:var(--blue);padding:0;margin:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:14px}.stats strong{font-size:clamp(23px,5vw,31px);display:block}.stats div+div strong{color:#a54806}
+table{width:100%;text-align:right;border-collapse:collapse}td,th{padding:5px 2px;border-bottom:1px solid var(--line)}
+@media(max-width:450px){.controls{grid-template-columns:1fr}.row{grid-template-columns:1fr 44px 44px 49px;font-size:13px;gap:3px}.head{font-size:12px}.card{padding:10px}}
+</style>
+<main class="wrap"><em>Østjylland · 2016 og 2026</em><h1>Hvor stor er andelen i din kommune?</h1>
+<style>
+.line{display:grid;grid-template-columns:1fr auto;gap:6px;padding:10px 0;font-size:15px}.bar{grid-column:1/-1;background:#e9eef2;height:10px;border-radius:2px}.bar div{background:#023b7e;height:100%;border-radius:2px}.ref{border-top:1px solid var(--line);margin-top:8px}.ref .bar div{background:#b5560e}.ref b{color:#934306}#insight{margin:14px 0 0;font-size:15px}
+</style>
+<p>Sammenlign indvandrere og efterkommere i seks østjyske kommuner. Vælg, om du vil se andelen, antallet eller ændringen på ti år.</p>
+<div class="controls"><label>Vis<select id="view"><option>Andel af befolkningen</option><option>Antal personer</option><option>Ændring i procentpoint</option><option>Ændring i antal</option></select></label><label>Periode<select id="period"><option>2026</option><option>2016</option><option disabled>2016–2026</option></select></label></div>
+<div class="card" aria-live="polite"><em id="unit"></em><div id="chart"></div><p id="insight"></p></div>
+<details><summary>Se tallene for begge år</summary><small>Antal personer og andel af indbyggerne</small><table id="table"></table></details>
+<details><summary>Sådan er tallene beregnet</summary><p>Hver andel er beregnet af alle indbyggere i kommunen eller i hele landet 1. januar. Forskellen i procentpoint er beregnet før afrunding. Ændringen i antal er forskellen mellem to befolkningstal og kan ikke læses som antallet af tilflyttere.</p><p>Søjlerne starter ved nul. I visninger med antal er landstallet angivet uden søjle, så kommunerne kan sammenlignes på samme skala.</p></details>
+<footer>Kilde · Danmarks Statistik, <a href="https://www.statistikbanken.dk/FOLK1C" target="_blank" rel="noopener">FOLK1C</a>, 1. januar 2016 og 2026. Beregninger af Din Avis.</footer></main>
+<script>
+const el=id=>document.getElementById(id),view=el('view'),period=el('period'),fmt=n=>n.toLocaleString('da-DK'),pct=n=>n.toFixed(1).replace('.',','),data={"Aarhus": [[52683, 15.933692032700316], [71920, 19.008301595566138]], "Randers": [[7880, 8.08039376538146], [11302, 11.238614215822759]], "Norddjurs": [[2645, 6.934249161073826], [3908, 10.71360035090605]], "Favrskov": [[3018, 6.333018570978911], [4988, 10.021497599099913]], "Syddjurs": [[2879, 6.872926066509107], [3945, 8.886335991350183]], "Skanderborg": [[3678, 6.183487163968326], [5357, 8.073607427055704]], "Hele landet": [[703873, 12.332960299100215], [1011036, 16.779001205356543]]},dk='Hele landet';
+let year=0;
+function draw(){
+ let m=view.selectedIndex,d=m>=2,count=m%2;
+ period.disabled=d;period.selectedIndex=d?2:year;
+ const text=n=>(d&&n>0?'+':'')+(count?fmt(n):pct(n)+(d?' point':' %'));
+ const vals=Object.entries(data).map(([name,[a,b]])=>({name,n:[year?a[1]:b[1],year?a[0]:b[0],b[1]-a[1],b[0]-a[0]][m]}));
+ const ref=vals.find(v=>v.name===dk),rows=vals.filter(v=>v.name!==dk).sort((a,b)=>b.n-a.n),max=Math.max(rows[0].n,count?0:ref.n);
+ el('unit').textContent=['Andel','Personer','Procentpoint','Flere personer'][m]+' · '+period.value;
+ el('chart').innerHTML=[...rows,ref].map(({name,n})=>'<div class="line '+(name===dk?'ref':'')+'"><span>'+name+'</span><b>'+text(n)+'</b>'+(count&&name===dk?'':'<div class="bar"><div style="width:'+100*n/max+'%"></div></div>')+'</div>').join('');
+ el('insight').textContent=d?(count?'Antallet steg mest i Aarhus, hvor der i 2026 boede 19.237 flere indvandrere og efterkommere end i 2016.':'Andelen steg mest i Norddjurs og mindst i Skanderborg blandt de seks kommuner.'):(count?'Der bor flest indvandrere og efterkommere i Aarhus blandt de seks kommuner.':'Kun Aarhus ligger over landsgennemsnittet blandt de seks kommuner.');
+}
+el('table').innerHTML='<tr><th style="text-align:left">Område</th><th>2016</th><th>2026</th></tr>'+Object.entries(data).map(([c,v])=>'<tr><td style="text-align:left">'+c+'</td>'+v.map(([n,p])=>'<td>'+fmt(n)+'<br><b>'+pct(p)+' %</b></td>').join('')+'</tr>').join('');
+view.onchange=draw;period.onchange=()=>{year=period.selectedIndex;draw()};draw()
+</script>
+<script>
+(function () {
+  var wrap = document.querySelector('.wrap');
+  if (!wrap || window.parent === window) return;
+  var lastHeight = 0, lastWidth = 0, scheduled = false;
+  function measure() {
+    scheduled = false;
+    var bottom = 0;
+    for (var i = 0; i < wrap.children.length; i++) {
+      var el = wrap.children[i];
+      if (getComputedStyle(el).display === 'none') continue;
+      bottom = Math.max(bottom, el.offsetTop + el.offsetHeight);
+    }
+    var style = getComputedStyle(wrap);
+    var height = Math.ceil(bottom + parseFloat(style.paddingBottom || '0'));
+    if (height > 0 && height !== lastHeight) {
+      lastHeight = height;
+      window.parent.postMessage(
+        {type:'kommuner26:resize', height:height}, '*');
+    }
+  }
+  function schedule() {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(measure);
+    }
+  }
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      var width = wrap.clientWidth;
+      if (width !== lastWidth) {
+        lastWidth = width;
+        schedule();
+      }
+    }).observe(wrap);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(schedule).observe(wrap,
+      {childList:true, subtree:true, characterData:true});
+  }
+  window.addEventListener('load', schedule);
+  if (document.fonts && document.fonts.ready)
+    document.fonts.ready.then(schedule);
+  wrap.addEventListener('toggle',schedule,true);
+  window.addEventListener('message',function(e){
+    if(e.source===parent && e.data==='kommuner26:ready'){lastHeight=0;schedule()}
+  });
+  schedule();
+})();
+</script></html>
