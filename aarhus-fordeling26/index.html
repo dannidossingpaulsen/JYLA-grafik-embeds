@@ -1,0 +1,96 @@
+<!doctype html><html lang="da"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sådan fordeler de 71.920 aarhusianere sig</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Arial,sans-serif;font-variant-numeric:tabular-nums;--blue:#023b7e;--line:#cbd6df;color:#000}
+.wrap{position:relative;max-width:780px;background:#e9eef2;margin:auto;padding:clamp(12px,3.8vw,26px)}
+h1{font-size:clamp(23px,5vw,32px);line-height:1.08;letter-spacing:-.7px;margin:6px 0 10px}
+em{font:700 12px Arial;letter-spacing:1.5px;color:var(--blue);text-transform:uppercase}
+p{margin:8px 0 15px}label,footer,small{font-size:14px}footer{margin-top:16px;color:#374958}a{color:var(--blue)}
+select,button,input{font:inherit;color:inherit;min-height:44px;border:1px solid #9aafbf;border-radius:6px;background:white;padding:8px;width:100%;min-width:0}
+select,button,summary,input[type=range]{cursor:pointer}select{font-size:16px;margin-top:3px}button{color:var(--blue);font-weight:bold;border-color:var(--blue)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}label{min-width:0;font-weight:bold}
+.card{background:white;border-radius:9px;padding:12px}summary{font-weight:bold;color:var(--blue);padding:11px 0}details{font-size:14px;margin-top:6px}details p{margin:0 0 6px}
+b,strong{color:var(--blue)}.row{display:grid;grid-template-columns:1fr 56px 56px 62px;align-items:center;text-align:right;font-size:15px;gap:5px;padding:9px 0;border-bottom:1px solid #dae2e9}
+.row span:first-child{text-align:left;overflow-wrap:anywhere}.head{font-size:13px;font-weight:bold;color:#425669}
+.track{grid-column:1/-1;background:#edf2f6;height:7px;position:relative}.track div{background:var(--blue);height:100%}.track i{position:absolute;background:#cf600c;top:-2px;height:11px;width:3px;transform:translateX(-1px)}
+#more{margin-top:12px}.key{display:inline-block;width:17px;border-top:4px solid var(--blue);vertical-align:middle;margin-right:5px}.other{border-top:3px dashed #a54806}
+svg{display:block;width:100%;touch-action:pan-y}input[type=range]{accent-color:var(--blue);padding:0;margin:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:14px}.stats strong{font-size:clamp(23px,5vw,31px);display:block}.stats div+div strong{color:#a54806}
+table{width:100%;text-align:right;border-collapse:collapse}td,th{padding:5px 2px;border-bottom:1px solid var(--line)}
+@media(max-width:450px){.controls{grid-template-columns:1fr}.row{grid-template-columns:1fr 44px 44px 49px;font-size:13px;gap:3px}.head{font-size:12px}.card{padding:10px}}
+</style>
+<main class="wrap"><em>Aarhus Kommune · 2026</em><h1>Sådan fordeler de 71.920 aarhusianere sig</h1>
+<style>
+.ring{width:180px;height:180px;border-radius:50%;display:grid;place-items:center;margin:auto}.core{border-radius:50%;background:white;width:138px;height:138px;display:grid;align-content:center;text-align:center;font-size:14px}.core b{font-size:30px;letter-spacing:-1px}
+.pair{display:grid;grid-template-columns:16px 1fr auto;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}.pair i{height:14px;border-radius:3px}.pair b{text-align:right}.pair small{display:block;color:#435468;font-weight:400}.pair span{overflow-wrap:anywhere}
+.block{display:grid;gap:12px;align-items:center;margin-top:12px}#ex{margin:14px 0 0;font-size:15px}
+@media(min-width:570px){.block{grid-template-columns:190px 1fr;gap:20px}}
+</style>
+<p>19 procent af indbyggerne i Aarhus Kommune er indvandrere eller efterkommere. Se, hvordan de fordeler sig efter oprindelse.</p>
+<label>Vælg gruppe<select id="group"><option>Alle 71.920</option><option>Indvandrere</option><option>Efterkommere</option></select></label>
+<div class="card" style="margin-top:14px" aria-live="polite">
+<div class="block"><div class="ring" id="ring"><div class="core"><b id="total"></b>personer i alt</div></div><div id="parts"></div></div>
+<p id="ex"></p></div>
+<details><summary>Se alle fire grupper i tal</summary><table><thead><tr><th style="text-align:left">Oprindelse</th><th>Indvan&shy;drere</th><th>Efter&shy;kommere</th></tr></thead><tbody><tr><td style="text-align:left">Vestlig</td><td>18.793</td><td>2.197</td></tr><tr><td style="text-align:left">Ikke-vestlig</td><td>33.677</td><td>17.253</td></tr><tr><th style="text-align:left">I alt</th><th>52.470</th><th>19.450</th></tr></tbody></table></details>
+<details><summary>Hvad betyder kategorierne?</summary><p>Indvandrere er født i udlandet og efterkommere i Danmark. Som hovedregel har ingen af deres forældre både dansk statsborgerskab og fødested i Danmark.</p><p>Vestlige lande omfatter EU-landene, Andorra, Island, Liechtenstein, Monaco, Norge, San Marino, Schweiz, Storbritannien, Vatikanstaten, Canada, USA, Australien og New Zealand. Alle øvrige lande regnes som ikke-vestlige, også Ukraine.</p></details>
+<footer>Kilde · Danmarks Statistik, <i>Indvandrere i Danmark 2026</i>, tabel 1.7, s. 22. Tal pr. 1. januar 2026. Beregninger af Din Avis.</footer></main>
+<script>
+const el=id=>document.getElementById(id),fmt=n=>n.toLocaleString('da-DK'),pct=n=>n.toFixed(1).replace('.',',')+' %';
+function draw(){
+ const g=el('group').selectedIndex,[a,b]=[[50930, 20990], [33677, 18793], [17253, 2197]][g],t=a+b,p=100*a/t;
+ el('total').textContent=fmt(t);
+ el('ring').style.background='conic-gradient(#023b7e '+p+'%, #e69545 0)';
+ el('parts').innerHTML=[a,b].map((n,i)=>'<div class="pair"><i style="background:'+(i?'#e69545':'#023b7e')+'"></i><span>'+(i?'Vestlig':'Ikke-vestlig')+' oprindelse</span><b>'+fmt(n)+'<small>'+pct(n/t*100)+'</small></b></div>').join('');
+ el('ex').textContent=['Godt syv ud af ti indvandrere og efterkommere i Aarhus har ikke-vestlig oprindelse.','Knap to ud af tre indvandrere i Aarhus har ikke-vestlig oprindelse.','Næsten ni ud af ti efterkommere i Aarhus har ikke-vestlig oprindelse.'][g]+' Procenterne er beregnet inden for den valgte gruppe.'
+}
+el('group').onchange=draw;draw()
+</script>
+<script>
+(function () {
+  var wrap = document.querySelector('.wrap');
+  if (!wrap || window.parent === window) return;
+  var lastHeight = 0, lastWidth = 0, scheduled = false;
+  function measure() {
+    scheduled = false;
+    var bottom = 0;
+    for (var i = 0; i < wrap.children.length; i++) {
+      var el = wrap.children[i];
+      if (getComputedStyle(el).display === 'none') continue;
+      bottom = Math.max(bottom, el.offsetTop + el.offsetHeight);
+    }
+    var style = getComputedStyle(wrap);
+    var height = Math.ceil(bottom + parseFloat(style.paddingBottom || '0'));
+    if (height > 0 && height !== lastHeight) {
+      lastHeight = height;
+      window.parent.postMessage(
+        {type:'aarhus-fordeling26:resize', height:height}, '*');
+    }
+  }
+  function schedule() {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(measure);
+    }
+  }
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      var width = wrap.clientWidth;
+      if (width !== lastWidth) {
+        lastWidth = width;
+        schedule();
+      }
+    }).observe(wrap);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(schedule).observe(wrap,
+      {childList:true, subtree:true, characterData:true});
+  }
+  window.addEventListener('load', schedule);
+  if (document.fonts && document.fonts.ready)
+    document.fonts.ready.then(schedule);
+  wrap.addEventListener('toggle',schedule,true);
+  window.addEventListener('message',function(e){
+    if(e.source===parent && e.data==='aarhus-fordeling26:ready'){lastHeight=0;schedule()}
+  });
+  schedule();
+})();
+</script></html>
