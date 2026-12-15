@@ -1,0 +1,76 @@
+<!doctype html><html lang="da"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vestlig og ikke-vestlig oprindelse</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Arial,sans-serif;font-variant-numeric:tabular-nums;--blue:#023b7e;--line:#cbd6df;color:#000}
+.wrap{position:relative;max-width:780px;background:#e9eef2;margin:auto;padding:clamp(12px,3.8vw,26px)}
+h1{font-size:clamp(23px,5vw,32px);line-height:1.08;letter-spacing:-.7px;margin:6px 0 10px}
+em{font:700 12px Arial;letter-spacing:1.5px;color:var(--blue);text-transform:uppercase}
+p{margin:8px 0 15px}label,footer,small{font-size:14px}footer{margin-top:16px;color:#374958}a{color:var(--blue)}
+select,button,input{font:inherit;color:inherit;min-height:44px;border:1px solid #9aafbf;border-radius:6px;background:white;padding:8px;width:100%;min-width:0}
+select,button,summary,input[type=range]{cursor:pointer}select{font-size:16px;margin-top:3px}button{color:var(--blue);font-weight:bold;border-color:var(--blue)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}label{min-width:0;font-weight:bold}
+.card{background:white;border-radius:9px;padding:12px}summary{font-weight:bold;color:var(--blue);padding:11px 0}details{font-size:14px;margin-top:6px}details p{margin:0 0 6px}
+b,strong{color:var(--blue)}.row{display:grid;grid-template-columns:1fr 56px 56px 62px;align-items:center;text-align:right;font-size:15px;gap:5px;padding:9px 0;border-bottom:1px solid #dae2e9}
+.row span:first-child{text-align:left;overflow-wrap:anywhere}.head{font-size:13px;font-weight:bold;color:#425669}
+.track{grid-column:1/-1;background:#edf2f6;height:7px;position:relative}.track div{background:var(--blue);height:100%}.track i{position:absolute;background:#cf600c;top:-2px;height:11px;width:3px;transform:translateX(-1px)}
+#more{margin-top:12px}.key{display:inline-block;width:17px;border-top:4px solid var(--blue);vertical-align:middle;margin-right:5px}.other{border-top:3px dashed #a54806}
+svg{display:block;width:100%;touch-action:pan-y}input[type=range]{accent-color:var(--blue);padding:0;margin:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:14px}.stats strong{font-size:clamp(23px,5vw,31px);display:block}.stats div+div strong{color:#a54806}
+table{width:100%;text-align:right;border-collapse:collapse}td,th{padding:5px 2px;border-bottom:1px solid var(--line)}
+@media(max-width:450px){.controls{grid-template-columns:1fr}.row{grid-template-columns:1fr 44px 44px 49px;font-size:13px;gap:3px}.head{font-size:12px}.card{padding:10px}}
+</style>
+<main class="wrap"><em>Østjylland · 1. januar 2026</em><h1>Vestlig og ikke-vestlig oprindelse</h1><style>
+.line{display:grid;grid-template-columns:1fr auto;gap:6px;padding:10px 0;font-size:15px}.bar{grid-column:1/-1;background:#e9eef2;height:10px;border-radius:2px}.bar div{background:#023b7e;height:100%;border-radius:2px}.ref{border-top:1px solid var(--line);margin-top:8px}.ref .bar div{background:#b5560e}.ref b{color:#934306}#insight{margin:14px 0 0;font-size:15px}
+</style><p>Hvordan fordeler kommunernes indvandrere og efterkommere sig efter oprindelse?</p><label>Vis<select id="g"><option>Begge grupper</option><option>Indvandrere</option><option>Efterkommere</option></select></label><div class="card" style="margin-top:14px"><small><i class="key"></i>Ikke-vestlig &nbsp; <i class="key" style="border-color:#e69545"></i>Vestlig</small><div id="chart" aria-live="polite"></div></div><details><summary>Hvilke lande er vestlige?</summary>EU-landene samt Andorra, Island, Liechtenstein, Monaco, Norge, San Marino, Schweiz, Storbritannien, Vatikanstaten, Canada, USA, Australien og New Zealand. Øvrige lande, herunder Ukraine, regnes som ikke-vestlige.</details><footer>Kilde · Danmarks Statistik, Indvandrere i Danmark 2026, tabel 1.7. Beregninger af Din Avis.</footer></main><script>const el=id=>document.getElementById(id),fmt=n=>n.toLocaleString('da-DK'),p=n=>n.toFixed(1).replace('.',',')+' %';const data={"Aarhus": [18793, 33677, 2197, 17253], "Favrskov": [1820, 2086, 328, 754], "Norddjurs": [1692, 1619, 208, 389], "Randers": [3157, 5593, 505, 2047], "Skanderborg": [1521, 2633, 253, 950], "Syddjurs": [1775, 1567, 237, 366], "Seks kommuner": [28758, 47175, 3728, 21759]};
+function draw(){
+let g=el('g').selectedIndex,rows=Object.entries(data).map(([c,v])=>{let a=g?v[2*g-1]:v[1]+v[3],b=g?v[2*g-2]:v[0]+v[2];return {c,a,b,z:100*a/(a+b)}}),all=rows.pop();
+el('chart').innerHTML=[all,...rows.sort((a,b)=>b.z-a.z)].map(({c,a,b,z})=>'<div class="line" style="border-bottom:1px solid #ccd7df"><b>'+c+'</b><span>'+fmt(a+b)+' i alt</span><div class="bar" style="background:#e69545;height:15px"><div style="width:'+z+'%"></div></div><small>'+fmt(a)+' · '+p(z)+'</small><small style="text-align:right">'+fmt(b)+' · '+p(100-z)+'</small></div>').join('')}
+el('g').onchange=draw;draw()</script><script>
+(function () {
+  var wrap = document.querySelector('.wrap');
+  if (!wrap || window.parent === window) return;
+  var lastHeight = 0, lastWidth = 0, scheduled = false;
+  function measure() {
+    scheduled = false;
+    var bottom = 0;
+    for (var i = 0; i < wrap.children.length; i++) {
+      var el = wrap.children[i];
+      if (getComputedStyle(el).display === 'none') continue;
+      bottom = Math.max(bottom, el.offsetTop + el.offsetHeight);
+    }
+    var style = getComputedStyle(wrap);
+    var height = Math.ceil(bottom + parseFloat(style.paddingBottom || '0'));
+    if (height > 0 && height !== lastHeight) {
+      lastHeight = height;
+      window.parent.postMessage(
+        {type:'ost26-fordeling:resize', height:height}, '*');
+    }
+  }
+  function schedule() {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(measure);
+    }
+  }
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      var width = wrap.clientWidth;
+      if (width !== lastWidth) {
+        lastWidth = width;
+        schedule();
+      }
+    }).observe(wrap);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(schedule).observe(wrap,
+      {childList:true, subtree:true, characterData:true});
+  }
+  window.addEventListener('load', schedule);
+  if (document.fonts && document.fonts.ready)
+    document.fonts.ready.then(schedule);
+  wrap.addEventListener('toggle',schedule,true);
+  window.addEventListener('message',function(e){
+    if(e.source===parent && e.data==='ost26-fordeling:ready'){lastHeight=0;schedule()}
+  });
+  schedule();
+})();
+</script></html>
