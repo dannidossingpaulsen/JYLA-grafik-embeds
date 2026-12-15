@@ -1,0 +1,107 @@
+<!doctype html><html lang="da"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fra 72.783 til 101.420 på ti år</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Arial,sans-serif;font-variant-numeric:tabular-nums;--blue:#023b7e;--line:#cbd6df;color:#000}
+.wrap{position:relative;max-width:780px;background:#e9eef2;margin:auto;padding:clamp(12px,3.8vw,26px)}
+h1{font-size:clamp(23px,5vw,32px);line-height:1.08;letter-spacing:-.7px;margin:6px 0 10px}
+em{font:700 12px Arial;letter-spacing:1.5px;color:var(--blue);text-transform:uppercase}
+p{margin:8px 0 15px}label,footer,small{font-size:14px}footer{margin-top:16px;color:#374958}a{color:var(--blue)}
+select,button,input{font:inherit;color:inherit;min-height:44px;border:1px solid #9aafbf;border-radius:6px;background:white;padding:8px;width:100%;min-width:0}
+select,button,summary,input[type=range]{cursor:pointer}select{font-size:16px;margin-top:3px}button{color:var(--blue);font-weight:bold;border-color:var(--blue)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}label{min-width:0;font-weight:bold}
+.card{background:white;border-radius:9px;padding:12px}summary{font-weight:bold;color:var(--blue);padding:11px 0}details{font-size:14px;margin-top:6px}details p{margin:0 0 6px}
+b,strong{color:var(--blue)}.row{display:grid;grid-template-columns:1fr 56px 56px 62px;align-items:center;text-align:right;font-size:15px;gap:5px;padding:9px 0;border-bottom:1px solid #dae2e9}
+.row span:first-child{text-align:left;overflow-wrap:anywhere}.head{font-size:13px;font-weight:bold;color:#425669}
+.track{grid-column:1/-1;background:#edf2f6;height:7px;position:relative}.track div{background:var(--blue);height:100%}.track i{position:absolute;background:#cf600c;top:-2px;height:11px;width:3px;transform:translateX(-1px)}
+#more{margin-top:12px}.key{display:inline-block;width:17px;border-top:4px solid var(--blue);vertical-align:middle;margin-right:5px}.other{border-top:3px dashed #a54806}
+svg{display:block;width:100%;touch-action:pan-y}input[type=range]{accent-color:var(--blue);padding:0;margin:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:14px}.stats strong{font-size:clamp(23px,5vw,31px);display:block}.stats div+div strong{color:#a54806}
+table{width:100%;text-align:right;border-collapse:collapse}td,th{padding:5px 2px;border-bottom:1px solid var(--line)}
+@media(max-width:450px){.controls{grid-template-columns:1fr}.row{grid-template-columns:1fr 44px 44px 49px;font-size:13px;gap:3px}.head{font-size:12px}.card{padding:10px}}
+</style>
+<main class="wrap"><em>Østjylland · 2016–2026</em><h1>Fra 72.783 til 101.420 på ti år</h1>
+<p>Se, hvor stor en del af befolkningen der er indvandrere eller efterkommere. Vælg alle seks kommuner eller en enkelt og sammenlign med hele landet.</p>
+<div class="controls"><label>Område<select id="city"><option>Seks kommuner</option><option>Aarhus</option><option>Favrskov</option><option>Norddjurs</option><option>Randers</option><option>Skanderborg</option><option>Syddjurs</option></select></label><label>Vis<select id="group"><option>Begge grupper</option><option>Indvandrere</option><option>Efterkommere</option></select></label></div>
+<div class="card"><em id="date"></em><div class="stats" id="stats" aria-live="polite"></div>
+<svg id="plot" role="img" aria-label="Udvikling i procent. Årstallene findes også i tabellen nedenfor."></svg>
+<label for="year">Træk for at skifte år</label><input type="range" id="year" min="2016" max="2026" value="2026">
+<small id="note"></small></div>
+<details><summary>Se samtlige år i en tabel</summary><table id="years"></table></details>
+<details><summary>Sådan er andelen beregnet</summary>Vi har lagt indbyggertallene i Aarhus, Favrskov, Norddjurs, Randers, Skanderborg og Syddjurs sammen og beregnet den valgte gruppes andel af alle indbyggere den 1. januar.</details>
+<footer>Kilde · Danmarks Statistik, FOLK1C. Beregninger af Din Avis.</footer></main>
+<script>
+const data={"Seks kommuner": {"2016": [615328, 54734, 18049], "2017": [622238, 57618, 18922], "2018": [628780, 60275, 19802], "2019": [634037, 61704, 20713], "2020": [638914, 62799, 21554], "2021": [642823, 61503, 22342], "2022": [647941, 63636, 23072], "2023": [657206, 69550, 23873], "2024": [662500, 70952, 24469], "2025": [669622, 73535, 24974], "2026": [675921, 75933, 25487]}, "Aarhus": {"2016": [330639, 37948, 14735], "2017": [335684, 39550, 15272], "2018": [340421, 41175, 15838], "2019": [345332, 42328, 16429], "2020": [349983, 43807, 17007], "2021": [352751, 42396, 17539], "2022": [355238, 43720, 17944], "2023": [361544, 47579, 18294], "2024": [367095, 48989, 18751], "2025": [373388, 51063, 19066], "2026": [378361, 52470, 19450]}, "Favrskov": {"2016": [47655, 2587, 431], "2017": [47915, 2803, 491], "2018": [48271, 2965, 555], "2019": [48374, 3081, 627], "2020": [48397, 3028, 685], "2021": [48381, 3042, 743], "2022": [48880, 3232, 861], "2023": [49408, 3618, 949], "2024": [49377, 3697, 1004], "2025": [49359, 3727, 1046], "2026": [49773, 3906, 1082]}, "Norddjurs": {"2016": [38144, 2285, 360], "2017": [38099, 2478, 377], "2018": [38197, 2804, 416], "2019": [37680, 2786, 446], "2020": [37089, 2639, 455], "2021": [36943, 2632, 505], "2022": [36921, 2758, 532], "2023": [36978, 3064, 576], "2024": [36773, 3080, 578], "2025": [36658, 3133, 588], "2026": [36477, 3311, 597]}, "Randers": {"2016": [97520, 6322, 1558], "2017": [98118, 6709, 1695], "2018": [98265, 6949, 1819], "2019": [97909, 6992, 1916], "2020": [97805, 6852, 2032], "2021": [98190, 7040, 2082], "2022": [98988, 7423, 2172], "2023": [99931, 8122, 2341], "2024": [99974, 8082, 2396], "2025": [100356, 8433, 2500], "2026": [100564, 8750, 2552]}, "Skanderborg": {"2016": [59481, 3097, 581], "2017": [60401, 3387, 670], "2018": [61158, 3522, 733], "2019": [61974, 3634, 808], "2020": [62678, 3585, 865], "2021": [63390, 3592, 947], "2022": [64318, 3669, 1022], "2023": [65138, 4069, 1123], "2024": [65205, 4023, 1147], "2025": [65760, 4047, 1172], "2026": [66352, 4154, 1203]}, "Syddjurs": {"2016": [41889, 2495, 384], "2017": [42021, 2691, 417], "2018": [42468, 2860, 441], "2019": [42768, 2883, 487], "2020": [42962, 2888, 510], "2021": [43168, 2801, 526], "2022": [43596, 2834, 541], "2023": [44207, 3098, 590], "2024": [44076, 3081, 593], "2025": [44101, 3132, 602], "2026": [44394, 3342, 603]}, "Hele landet": {"2016": [5707251, 540503, 163370], "2017": [5748769, 570581, 170991], "2018": [5781190, 591678, 178719], "2019": [5806081, 607622, 185979], "2020": [5822763, 614353, 192816], "2021": [5840045, 617770, 199668], "2022": [5873420, 640922, 206119], "2023": [5932654, 697981, 212918], "2024": [5961249, 724681, 218385], "2025": [5992734, 752907, 224273], "2026": [6025603, 780954, 230082]}},el=id=>document.getElementById(id),slider=el('year'),plot=el('plot'),dk='Hele landet',blue='#023b7e',orange='#a54806',fmt=n=>n.toLocaleString('da-DK'),pct=n=>n.toFixed(1).replace('.',',')+' %';
+let city,years,series,start;
+function setup(){
+ city=el('city').value;years=Object.keys(data[city]).map(Number);start=years[0];slider.min=start;
+ const g=el('group').selectedIndex;
+ series=[city,dk].map(c=>years.map(y=>{const [t,i,e]=data[c][y],n=[i+e,i,e][g];return {n,p:100*n/t}}));
+ el('years').innerHTML='<tr><th>År</th><th>'+city+'</th><th>Antal lokalt</th><th>Danmark</th></tr>'+years.map((y,i)=>`<tr><td>${y}</td><td>${pct(series[0][i].p)}</td><td>${fmt(series[0][i].n)}</td><td>${pct(series[1][i].p)}</td></tr>`).reverse().join('');
+ el('note').textContent=(city=== 'Seks kommuner'?'De seks kommuner':city)+' gik fra '+pct(series[0][0].p)+' i '+start+' til '+pct(series[0].at(-1).p)+' i 2026.'+(start===2006?' Serien starter i 2006 på grund af kommunalreformen.':'');
+ draw()
+}
+function draw(){
+ const year=+slider.value,j=year-start,w=plot.clientWidth,h=218,x=i=>36+(w-56)*i/(years.length-1),top=Math.ceil(Math.max(...series.flat().map(v=>v.p))/4)*4,y=p=>h-178*p/top;
+ el('date').textContent='1. januar '+year;el('stats').innerHTML=series.map((s,k)=>`<div><span class="key ${k?'other':''}"></span>${k?dk:city}<strong>${pct(s[j].p)}</strong>${fmt(s[j].n)} personer</div>`).join('');
+ let svg='';
+ for(let i=0;i<=4;i++){let p=top*i/4;svg+=`<path stroke="#d4dee8" d="M36 ${y(p)}H${w-20}"/><text x="0" y="${y(p)+4}">${p} %</text>`}
+ for(let yr of (w<400?[2016,2021,2026]:[2016,2018,2020,2022,2024,2026])){
+ if(w<390&&[1990,2010,2020].includes(yr))continue;
+ svg+=`<text x="${x(yr-start)}" y="239" text-anchor="middle">${yr}</text>`}
+ svg+=`<path stroke="#526372" d="M${x(j)} 31V218"/><text x="${x(j)}" y="21" font-weight="bold" text-anchor="middle">${year}</text>`;
+ series.forEach((s,k)=>{let color=k?orange:blue;svg+=`<polyline fill="none" stroke="${color}" stroke-width="3" stroke-linejoin="round" stroke-dasharray="${k?'6 4':'none'}" points="${s.map((v,i)=>x(i)+','+y(v.p)).join(' ')}"/><circle cx="${x(j)}" cy="${y(s[j].p)}" r="5" fill="${color}" stroke="white" stroke-width="2"/>`});
+ plot.setAttribute('height',250);plot.innerHTML='<g font-size="12" fill="#33465b">'+svg+'</g>'
+}
+el('city').onchange=el('group').onchange=setup;slider.oninput=draw;
+plot.onpointerdown=plot.onpointermove=e=>{if(e.type==='pointermove'&&!e.buttons)return;slider.value=start+Math.round((e.clientX-plot.getBoundingClientRect().left-36)/(plot.clientWidth-56)*(2026-start));draw()};
+setup();let width=0;new ResizeObserver(()=>{if(width!==plot.clientWidth){width=plot.clientWidth;draw()}}).observe(plot)
+</script>
+<script>
+(function () {
+  var wrap = document.querySelector('.wrap');
+  if (!wrap || window.parent === window) return;
+  var lastHeight = 0, lastWidth = 0, scheduled = false;
+  function measure() {
+    scheduled = false;
+    var bottom = 0;
+    for (var i = 0; i < wrap.children.length; i++) {
+      var el = wrap.children[i];
+      if (getComputedStyle(el).display === 'none') continue;
+      bottom = Math.max(bottom, el.offsetTop + el.offsetHeight);
+    }
+    var style = getComputedStyle(wrap);
+    var height = Math.ceil(bottom + parseFloat(style.paddingBottom || '0'));
+    if (height > 0 && height !== lastHeight) {
+      lastHeight = height;
+      window.parent.postMessage(
+        {type:'ost26-udvikling:resize', height:height}, '*');
+    }
+  }
+  function schedule() {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(measure);
+    }
+  }
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      var width = wrap.clientWidth;
+      if (width !== lastWidth) {
+        lastWidth = width;
+        schedule();
+      }
+    }).observe(wrap);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(schedule).observe(wrap,
+      {childList:true, subtree:true, characterData:true});
+  }
+  window.addEventListener('load', schedule);
+  if (document.fonts && document.fonts.ready)
+    document.fonts.ready.then(schedule);
+  wrap.addEventListener('toggle',schedule,true);
+  window.addEventListener('message',function(e){
+    if(e.source===parent && e.data==='ost26-udvikling:ready'){lastHeight=0;schedule()}
+  });
+  schedule();
+})();
+</script></html>
