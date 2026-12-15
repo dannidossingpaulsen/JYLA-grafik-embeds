@@ -1,0 +1,93 @@
+<!doctype html><html lang="da"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Aarsleff i tal gennem fem år</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:black;font:16px/1.4 Arial,sans-serif;background:white}main{max-width:860px;margin:auto;background:#e9eef2;padding:clamp(12px,3vw,24px);border-top:4px solid #023b7e}
+h1{font:700 clamp(24px,4.7vw,34px)/1.12 Georgia,serif;color:#023b7e;margin:0 0 15px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:12px}
+button{color:#023b7e;border:1px solid #cad7e2;background:white;border-radius:6px;min-height:42px;padding:6px 2px;font:bold clamp(13px,2.1vw,15px) Arial;cursor:pointer}
+button:hover{border-color:#023b7e}button[aria-pressed=true]{background:#023b7e;color:white;border-color:#023b7e}button:focus-visible{outline:3px solid #be5700;outline-offset:1px}
+section{background:white;border-radius:8px;padding:clamp(10px,2.6vw,22px)}
+h2{font:bold 14px/1.4 Arial;margin:0;color:#354b64}
+strong{font:bold clamp(27px,5.8vw,42px)/1.25 Arial;letter-spacing:-.04em;color:#023b7e}
+p{margin:3px 0 0;font-size:15px}#chart{margin:15px 0 0}svg{display:block;width:100%}
+footer{font-size:12px;color:#405268;padding-top:10px}
+@media(max-width:550px){nav{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:340px){button{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){rect{transform-box:fill-box;transform-origin:bottom;animation:rise .32s ease-out}@keyframes rise{from{transform:scaleY(.12)}}}
+</style>
+<main class="wrap"><h1>Aarsleff gennem fem år</h1><nav aria-label="Vælg nøgletal"></nav>
+<section aria-live="polite"><h2></h2><strong></strong><p></p><div id="chart"></div></section>
+<footer>Kilde · Aarsleffs årsrapporter 2025/26 og 2022/23. Beløb i søjlerne er i mio. kr. Tallene for overskud efter skat omfatter også ophørte aktiviteter.</footer></main>
+<script>
+const data=[
+['Ordrebeholdning',[22847,22250,24345,26408,32988],'Ved årets udgang havde Aarsleff ordrer for 6,58 mia. kr. mere end året før. Det er en stigning på 24,9 %.'],
+['Omsætning',[18118,20244,21719,22620,25797],'Salget steg med 14 % på ét år. Det er den største fremgang i de fem viste regnskabsår.'],
+['Driftsoverskud',[727,1078,1101,1177,1316],'Overskuddet fra selve driften steg med 139 mio. kr. på ét år. Det svarer til 11,8 %.'],
+['Overskud før skat',[683,1042,1088,1192,1285],'Resultatet før skat steg med 93 mio. kr. på ét år. Det svarer til 7,8 %.'],
+['Overskud efter skat',[451,792,826,896,952],'Overskuddet er mere end fordoblet siden 2021/22. I det seneste regnskabsår tjente Aarsleff i snit 2,6 mio. kr. om dagen.'],
+['Overskudsgrad',[4,5.3,5.1,5.2,5.1],'For hver 100 kr. i omsætning havde Aarsleff 5 kr. og 10 øre i driftsoverskud. Det er 10 øre mindre end året før.']];
+const q=t=>document.querySelector(t),chart=q('#chart'),years=data[0][1].map((_,i)=>'20'+(21+i)+'/'+(22+i));
+let selected=0,width=0;
+function fmt(n,p=0){return n.toFixed(p).replace('.',',').replace(/^(\d+)(\d{3})(?=,|$)/,'$1.$2')}
+function plot(w){
+ const [title,v]=data[selected],pct=selected===5,step=w/5,bw=Math.min(79,step*.65),H=Math.min(220,Math.max(145,w*.36)),base=H+32,fs=w<305?11:w<410?12:15;
+ const val=x=>fmt(x,pct?1:0)+(pct?' %':'');
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+title+' i '+(pct?'procent':'mio. kr.')+'. '+v.map((n,i)=>years[i]+' '+val(n)).join(', ')+'" viewBox="0 0 '+w+' '+(base+34)+'" font-family="Arial, sans-serif" font-size="'+fs+'" text-anchor="middle">';
+ for(let j=0;j<=4;j++){let y=base-H*j/4;svg+='<path d="M0 '+y+'h'+w+'" stroke="'+(j?'#e4ebf1':'#9eb1c5')+'"/>'}
+ v.forEach((n,i)=>{
+ const x=step*(i+.5),h=n/Math.max(...v)*H,y=base-h,c=i===4?'#023b7e':'#87aacb';
+ svg+='<rect x="'+(x-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="3" fill="'+c+'"/><text x="'+x+'" y="'+(y-8)+'" font-weight="bold" fill="#102f50">'+val(n)+'</text><text x="'+x+'" y="'+(base+22)+'" font-weight="'+(i===4?700:400)+'" fill="#183c60">'+years[i]+'</text>'
+ });return svg+'</svg>'
+}
+function draw(){width=chart.clientWidth;chart.innerHTML=plot(Math.max(245,width))}
+function select(i){selected=i;const [name,v,note]=data[i];buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));q('h2').textContent=name+' · 2025/26';q('strong').textContent=i===5?fmt(v[4],1)+' %':i<2?fmt(v[4]/1000,1)+' mia. kr.':fmt(v[4])+' mio. kr.';q('p').textContent=note;draw()}
+const buttons=data.map(([name],i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>select(i);q('nav').append(b);return b});select(0);
+new ResizeObserver(()=>{if(width!==chart.clientWidth)draw()}).observe(chart);
+</script>
+<script>
+(function () {
+  var wrap = document.querySelector('.wrap');
+  if (!wrap || window.parent === window) return;
+  document.documentElement.style.overflow='hidden';
+  wrap.addEventListener('toggle',schedule,true);
+  var lastHeight = 0, lastWidth = 0, scheduled = false;
+  function measure() {
+    scheduled = false;
+    var bottom = 0;
+    for (var i = 0; i < wrap.children.length; i++) {
+      var el = wrap.children[i];
+      if (getComputedStyle(el).display === 'none') continue;
+      bottom = Math.max(bottom, el.offsetTop + el.offsetHeight);
+    }
+    var style = getComputedStyle(wrap);
+    var height = Math.ceil(bottom + parseFloat(style.paddingBottom || '0'));
+    if (height > 0 && height !== lastHeight) {
+      lastHeight = height;
+      window.parent.postMessage(
+        {type:'aarsleff26:resize', height:height}, '*');
+    }
+  }
+  function schedule() {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(measure);
+    }
+  }
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      var width = wrap.clientWidth;
+      if (width !== lastWidth) {
+        lastWidth = width;
+        schedule();
+      }
+    }).observe(wrap);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(schedule).observe(wrap,
+      {childList:true, subtree:true, characterData:true});
+  }
+  window.addEventListener('load', schedule);
+  if (document.fonts && document.fonts.ready)
+    document.fonts.ready.then(schedule);
+  schedule();
+})();
+</script></body></html>
