@@ -1,0 +1,107 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hvor fræk er din by?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#13162c;font:15px/1.35 Arial,sans-serif;--pink:#b60950;--blue:#023b7e}
+main{max-width:780px;margin:auto;background:#e9eef2;padding:clamp(10px,2.5vw,20px)}
+header{position:relative;overflow:hidden;padding:18px 5%;border-radius:14px 14px 0 0;background:linear-gradient(115deg,#112957,#023b7e);color:white}
+header small{font-weight:bold;letter-spacing:2px;font-size:11px;color:#ffcedc}h1{font:bold clamp(30px,7vw,50px)/.98 Georgia,serif;letter-spacing:-.04em;margin:8px 0 3px}em{color:#ffa5c4}
+svg{position:absolute;right:3%;top:5%;width:34%;height:90%}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#fff;padding:12px}
+button{font:inherit;min-width:0;border:0;border-radius:8px}button{background:#edf1f7;color:#123963;cursor:pointer;font-weight:bold;min-height:42px;padding:6px 3px;font-size:14px}
+button:hover{background:#ffe3ee}button[aria-pressed=true]{background:var(--pink);color:white}
+:focus-visible{outline:3px solid #e78d13;outline-offset:1px}
+article{background:white;border-radius:0 0 14px 14px;overflow:hidden;padding:0 12px 12px}
+aside{background:#ffe5ee;padding:12px 14px;border-radius:9px;margin-bottom:8px;color:#561232}
+h2{font:bold 21px/1.14 Georgia;margin:0 0 5px}p{margin:0}
+.row{display:grid;align-items:center;grid-template-columns:26px minmax(114px,31%) 1fr 54px;gap:6px;min-height:34px;padding:5px 7px;font-size:14px;font-variant-numeric:tabular-nums;border-bottom:1px solid #e9eef2}
+.rank{color:#596a82;font-size:13px;font-weight:bold}.row b{text-align:right;color:var(--blue)}.town{font-weight:600}
+.track{background:#edf2f7;border-radius:8px}.track i{display:block;background:#416ca5;border-radius:8px;height:9px;min-width:2px}
+.local{background:#fff1f6;color:#991044;border-radius:6px}.local b,.local .rank{color:#991044}.local .track i{background:#cb2360}.local .town:after{content:' ♥'}
+.hint{color:#46546a;font-size:13px;padding:6px 6px 8px}.hint b{color:#991044}
+footer{font-size:12px;color:#425066;padding:10px 4px 0}footer a{color:inherit}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:10px}.names h3{margin:8px 0;font-size:14px;color:#354765}.names div div{padding:10px 5px;border-top:1px solid #dfe6ef}.names div div:first-of-type{background:#ffe5ee;color:#991044;font:bold 20px Georgia;border-radius:6px}
+@media(max-width:530px){nav{grid-template-columns:1fr 1fr;padding:9px}article{padding:0 8px 8px}.row{grid-template-columns:19px minmax(102px,36%) 1fr 45px;gap:3px;font-size:13px;padding:5px 3px}aside{font-size:14px;padding:11px}h2{font-size:19px}}
+@media(prefers-reduced-motion:no-preference){.track i{animation:stretch .45s ease-out both;transform-origin:left}@keyframes stretch{from{transform:scaleX(0)}}.wink{animation:wink 5s infinite;transform-origin:93px 61px}@keyframes wink{0%,88%,94%,100%{transform:scaleY(1)}91%{transform:scaleY(.06)}}}
+</style></head><body><main class="wrap">
+<header><small>ØSTJYLLAND · 2026</small><h1>Hvor <em>fræk</em><br>er din by?</h1>
+<svg viewBox="0 0 165 130" aria-hidden="true">
+<path fill="#ffc7df" d="M15 22q0 12 12 12-12 0-12 12Q15 34 3 34q12 0 12-12M140 85q0 15 15 15-15 0-15 15 0-15-15-15 15 0 15-15M146 8q0 10 10 10-10 0-10 10 0-10-10-10 10 0 10-10"/>
+<g transform="rotate(12 80 66)"><path fill="#d32265" d="M80 123Q-9 68 33 32Q53 14 80 39Q108 12 130 35Q164 73 80 123"/>
+<path fill="#ff91b8" d="M80 115Q-9 60 33 24Q53 6 80 31Q108 4 130 27Q164 65 80 115"/>
+<g fill="#132b53"><ellipse cx="62" cy="56" rx="4" ry="9"/><ellipse class="wink" cx="93" cy="56" rx="4" ry="9"/></g><path d="M63 75Q80 91 98 68" fill="none" stroke="#132b53" stroke-width="4" stroke-linecap="round"/><path d="M35 44Q36 34 48 31" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/></g></svg></header>
+<nav aria-label="Vælg en liste"></nav><article></article>
+<footer>Kilde · <a href="https://www.sinful.dk/aaret-der-gik" target="_blank" rel="noopener noreferrer">Sinful, Året der gik 2026</a>. Kåringerne bygger alene på webshoppens salg. Hvad der siden skete med pakkerne, melder tallene intet om.</footer></main>
+<script>
+const lists=[
+[['Langeskov',237],['Esbjerg',219],['Liseleje',214],['Aarhus N',206],['Hornsyld',194],['Aalborg Øst',191],['Agedrup',188],['Randers C',173],['Ryslinge',170],['Tørring',166]],
+[['Fredericia',258],['Trige',236],['Lunderskov',221],['Randers C',213],['Langeskov',205],['Hørve',197],['Liseleje',196],['Odense V',192],['Nørresundby',191],['Væggerløse',189]],
+[['Strandby',9],['Skodsborg',11],['Odense NØ',12],['Klampenborg',14],['Kruså',16],['Kerteminde',21],['Brøndby Strand',22],['Ærøskøbing',25],['Veksø Sjælland',29],['Thyborøn',32]]];
+const stories=[
+['Fyn tager førstepladsen – Aarhus N er firer','I Aarhus N købte kunderne mere end dobbelt så meget sexlegetøj pr. indbygger som landsgennemsnittet. Alligevel rakte det kun til fjerdepladsen.'],
+['Trige er lige i hælene på Fredericia','Kun i Fredericia købte kunderne mere fetichlegetøj pr. indbygger end i Trige. Her tæller blandt andet håndjern, piske og bind for øjnene med.'],
+['Måske handler de bare et andet sted?','Strandby købte mindst sexlegetøj pr. indbygger. Ingen byer fra de seks kommuner i Din Avis’ område er på Sinfuls liste over de »kedeligste«.'],
+['Louise og Martin topper listerne','Her er de fem kvinde- og mandenavne, der ifølge Sinful har købt mest sexlegetøj i 2026.']];
+const names=[['Louise','Camilla','Maria','Julie','Mette'],['Martin','Michael','Thomas','Christian','Rasmus']];
+const panel=document.querySelector('article'),nav=document.querySelector('nav');
+const buttons=['Frækkeste','Mest kinky','Kedeligste','Fornavne'].map((label,i)=>{let b=document.createElement('button');b.textContent=label;b.onclick=()=>show(i);nav.append(b);return b});
+function show(i){
+buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+const [title,copy]=stories[i];
+panel.innerHTML='<aside aria-live="polite"><h2>'+title+'</h2><p>'+copy+'</p></aside>';
+if(i===3){showNames();return}
+const limit=[240,260,35][i];
+panel.innerHTML+='<p class="hint">Køb pr. indbygger · 1,00 × er landsgennemsnittet.'+(i===2?' Laveste tal står øverst.':' <b>♥</b> I Din Avis’ område.')+'</p>'+
+lists[i].map(([town,n],j)=>'<div class="row '+(['Trige','Aarhus N','Randers C'].includes(town)?'local':'')+'"><span class="rank">'+(j+1)+'.</span><span class="town">'+town+'</span><span class="track"><i style="width:'+100*n/limit+'%;animation-delay:'+j*22+'ms"></i></span><b>'+(n/100).toFixed(2).replace('.',',')+' ×</b></div>').join('');
+}
+function showNames(){
+panel.innerHTML+='<div class="names">'+names.map((a,i)=>'<div><h3>'+['Kvindenavne','Mandenavne'][i]+'</h3>'+a.map((n,j)=>'<div>'+(j+1)+'. '+n+'</div>').join('')+'</div>').join('')+'</div>';
+}
+show(0)
+</script>
+<script>
+(function () {
+  var wrap = document.querySelector('.wrap');
+  if (!wrap || window.parent === window) return;
+  document.documentElement.style.overflow='hidden';
+  wrap.addEventListener('toggle',schedule,true);
+  var lastHeight = 0, lastWidth = 0, scheduled = false;
+  function measure() {
+    scheduled = false;
+    var bottom = 0;
+    for (var i = 0; i < wrap.children.length; i++) {
+      var el = wrap.children[i];
+      if (getComputedStyle(el).display === 'none') continue;
+      bottom = Math.max(bottom, el.offsetTop + el.offsetHeight);
+    }
+    var style = getComputedStyle(wrap);
+    var height = Math.ceil(bottom + parseFloat(style.paddingBottom || '0'));
+    if (height > 0 && height !== lastHeight) {
+      lastHeight = height;
+      window.parent.postMessage(
+        {type:'frak26:resize', height:height}, '*');
+    }
+  }
+  function schedule() {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(measure);
+    }
+  }
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      var width = wrap.clientWidth;
+      if (width !== lastWidth) {
+        lastWidth = width;
+        schedule();
+      }
+    }).observe(wrap);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(schedule).observe(wrap,
+      {childList:true, subtree:true, characterData:true});
+  }
+  window.addEventListener('load', schedule);
+  if (document.fonts && document.fonts.ready)
+    document.fonts.ready.then(schedule);
+  schedule();
+})();
+</script></body></html>
