@@ -1,0 +1,79 @@
+<!doctype html><html lang="da"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hvor er andelen steget mest?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 Arial,sans-serif;font-variant-numeric:tabular-nums;--blue:#023b7e;--line:#cbd6df;color:#000}
+.wrap{position:relative;max-width:780px;background:#e9eef2;margin:auto;padding:clamp(12px,3.8vw,26px)}
+h1{font-size:clamp(23px,5vw,32px);line-height:1.08;letter-spacing:-.7px;margin:6px 0 10px}
+em{font:700 12px Arial;letter-spacing:1.5px;color:var(--blue);text-transform:uppercase}
+p{margin:8px 0 15px}label,footer,small{font-size:14px}footer{margin-top:16px;color:#374958}a{color:var(--blue)}
+select,button,input{font:inherit;color:inherit;min-height:44px;border:1px solid #9aafbf;border-radius:6px;background:white;padding:8px;width:100%;min-width:0}
+select,button,summary,input[type=range]{cursor:pointer}select{font-size:16px;margin-top:3px}button{color:var(--blue);font-weight:bold;border-color:var(--blue)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}label{min-width:0;font-weight:bold}
+.card{background:white;border-radius:9px;padding:12px}summary{font-weight:bold;color:var(--blue);padding:11px 0}details{font-size:14px;margin-top:6px}details p{margin:0 0 6px}
+b,strong{color:var(--blue)}.row{display:grid;grid-template-columns:1fr 56px 56px 62px;align-items:center;text-align:right;font-size:15px;gap:5px;padding:9px 0;border-bottom:1px solid #dae2e9}
+.row span:first-child{text-align:left;overflow-wrap:anywhere}.head{font-size:13px;font-weight:bold;color:#425669}
+.track{grid-column:1/-1;background:#edf2f6;height:7px;position:relative}.track div{background:var(--blue);height:100%}.track i{position:absolute;background:#cf600c;top:-2px;height:11px;width:3px;transform:translateX(-1px)}
+#more{margin-top:12px}.key{display:inline-block;width:17px;border-top:4px solid var(--blue);vertical-align:middle;margin-right:5px}.other{border-top:3px dashed #a54806}
+svg{display:block;width:100%;touch-action:pan-y}input[type=range]{accent-color:var(--blue);padding:0;margin:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:14px}.stats strong{font-size:clamp(23px,5vw,31px);display:block}.stats div+div strong{color:#a54806}
+table{width:100%;text-align:right;border-collapse:collapse}td,th{padding:5px 2px;border-bottom:1px solid var(--line)}
+@media(max-width:450px){.controls{grid-template-columns:1fr}.row{grid-template-columns:1fr 44px 44px 49px;font-size:13px;gap:3px}.head{font-size:12px}.card{padding:10px}}
+</style>
+<main class="wrap"><em>Østjylland · 2016–2026</em><h1>Hvor er andelen steget mest?</h1><style>
+.line{display:grid;grid-template-columns:1fr auto;gap:6px;padding:10px 0;font-size:15px}.bar{grid-column:1/-1;background:#e9eef2;height:10px;border-radius:2px}.bar div{background:#023b7e;height:100%;border-radius:2px}.ref{border-top:1px solid var(--line);margin-top:8px}.ref .bar div{background:#b5560e}.ref b{color:#934306}#insight{margin:14px 0 0;font-size:15px}
+</style><p>Sammenlign indvandrere og efterkommere i seks kommuner. Skift mellem andel, antal og vækst fra 2016 til 2026.</p><div class="controls"><label>Vis<select id="m"><option>Andel i 2026</option><option selected>Ændring i procentpoint</option><option>Vækst i antal (%)</option><option>Flere personer</option><option>Antal i 2026</option></select></label><label>Gruppe<select id="g"><option>Begge grupper</option><option>Indvandrere</option><option>Efterkommere</option></select></label></div><div class="card"><div id="chart" aria-live="polite"></div><p id="note"></p></div><details><summary>Procent eller procentpoint?</summary>Procentpoint viser forskellen mellem to befolkningsandele. Vækst i procent viser, hvor meget antallet er steget i forhold til antallet i 2016. Vi afrunder efter beregningen.</details><footer>Kilde · Danmarks Statistik, FOLK1C, 1. januar begge år. Beregninger af Din Avis.</footer></main><script>const el=id=>document.getElementById(id),fmt=n=>n.toLocaleString('da-DK'),p=n=>n.toFixed(1).replace('.',',')+' %';const data={"Aarhus": [[330639, 37948, 14735], [378361, 52470, 19450]], "Favrskov": [[47655, 2587, 431], [49773, 3906, 1082]], "Norddjurs": [[38144, 2285, 360], [36477, 3311, 597]], "Randers": [[97520, 6322, 1558], [100564, 8750, 2552]], "Skanderborg": [[59481, 3097, 581], [66352, 4154, 1203]], "Syddjurs": [[41889, 2495, 384], [44394, 3342, 603]], "Hele landet": [[5707251, 540503, 163370], [6025603, 780954, 230082]]};
+function draw(){
+let m=el('m').selectedIndex,g=el('g').selectedIndex;
+let rows=Object.entries(data).map(([c,v])=>{let [a,b]=v.map(r=>g?r[g]:r[1]+r[2]),x=100*a/v[0][0],y=100*b/v[1][0];return {c,a,b,x,y,z:[y,y-x,100*(b-a)/a,b-a,b][m]}});
+let dk=rows.pop();rows.sort((a,b)=>b.z-a.z);const mx=Math.max(rows[0].z,m<3?dk.z:0);
+el('chart').innerHTML=[...rows,dk].map(({c,a,b,x,y,z})=>'<div class="line '+(c===dk.c?'ref':'')+'"><strong>'+c+'</strong><b>'+(m===1?z.toFixed(1).replace('.',',')+' procentpoint':m<3?p(z):fmt(z))+'</b>'+(m>=3&&c===dk.c?'':'<div class="bar"><div style="width:'+100*z/mx+'%"></div></div>')+'<small style="grid-column:1/-1">2016 · '+fmt(a)+' ('+p(x)+') &nbsp; 2026 · '+fmt(b)+' ('+p(y)+')</small></div>').join('');
+el('note').textContent=rows[0].c+' ligger øverst blandt de seks kommuner målt på '+['andel i 2026.','ændring i procentpoint.','relativ vækst i antal.','stigningen i antal personer.','antal personer i 2026.'][m]}
+el('m').onchange=el('g').onchange=draw;draw()</script><script>
+(function () {
+  var wrap = document.querySelector('.wrap');
+  if (!wrap || window.parent === window) return;
+  var lastHeight = 0, lastWidth = 0, scheduled = false;
+  function measure() {
+    scheduled = false;
+    var bottom = 0;
+    for (var i = 0; i < wrap.children.length; i++) {
+      var el = wrap.children[i];
+      if (getComputedStyle(el).display === 'none') continue;
+      bottom = Math.max(bottom, el.offsetTop + el.offsetHeight);
+    }
+    var style = getComputedStyle(wrap);
+    var height = Math.ceil(bottom + parseFloat(style.paddingBottom || '0'));
+    if (height > 0 && height !== lastHeight) {
+      lastHeight = height;
+      window.parent.postMessage(
+        {type:'ost26-kommuner:resize', height:height}, '*');
+    }
+  }
+  function schedule() {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(measure);
+    }
+  }
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      var width = wrap.clientWidth;
+      if (width !== lastWidth) {
+        lastWidth = width;
+        schedule();
+      }
+    }).observe(wrap);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(schedule).observe(wrap,
+      {childList:true, subtree:true, characterData:true});
+  }
+  window.addEventListener('load', schedule);
+  if (document.fonts && document.fonts.ready)
+    document.fonts.ready.then(schedule);
+  wrap.addEventListener('toggle',schedule,true);
+  window.addEventListener('message',function(e){
+    if(e.source===parent && e.data==='ost26-kommuner:ready'){lastHeight=0;schedule()}
+  });
+  schedule();
+})();
+</script></html>
