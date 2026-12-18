@@ -1,0 +1,70 @@
+<!doctype html><html lang="da"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anlægspuljen 2026 i Aarhus</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:black;font:16px/1.4 Arial,sans-serif;--b:#023b7e;--g:#e9eef2}.wrap{position:relative;background:var(--g);padding:clamp(12px,4vw,28px);max-width:880px;margin:auto;overflow-wrap:anywhere}header{font-weight:bold;letter-spacing:1.6px;font-size:12px;color:var(--b);border-top:4px solid;padding-top:12px}h1{font:bold clamp(26px,5vw,36px)/1.08 Georgia;margin:10px 0}p{margin:8px 0 16px}.split{display:flex;gap:3px;height:12px}.split i{background:var(--b);flex:50000000}.split i+i{opacity:.33;flex:56487401}.line,summary div{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.line{font-size:14px;margin:6px 0 16px}form{display:flex;flex-wrap:wrap;gap:8px}input,select,button{min-width:0;max-width:100%;font:inherit;color:black;background:white;border:1px solid #023b7e66;border-radius:4px;padding:10px;min-height:44px}input{flex:2 1 200px}select{flex:1 1 155px}button,summary,select{cursor:pointer}button{background:var(--b);color:white;width:100%;font-weight:bold;margin-top:10px}details{background:white;border-bottom:2px solid var(--g)}summary{display:block;position:relative;padding:12px 38px 12px 12px;list-style:none;font-size:15px}summary::-webkit-details-marker{display:none}summary:after{content:'+';position:absolute;right:11px;top:8px;font-size:22px;color:var(--b)}details[open] summary:after{content:'−'}strong{color:var(--b);white-space:nowrap;margin-left:auto;font-variant-numeric:tabular-nums}summary b{flex:1 1 190px}summary span{display:block;background:var(--g);height:5px;margin-top:8px}summary i{display:block;height:100%;background:var(--b)}details p{padding:0 12px 14px;margin:0;font-size:15px}footer{font-size:13px;margin-top:16px}output{display:block;font-size:14px;margin:12px 0 6px;font-weight:bold}:focus-visible{outline:3px solid var(--b);outline-offset:-3px}button:focus-visible{outline-color:white}summary:hover{background:#023b7e09}
+</style>
+<main class="wrap"><header>AARHUS · ANLÆGSPULJEN 2026</header>
+<h1>Her lander de 106,5 millioner</h1>
+<p>Tre projekter får tilsammen næsten halvdelen af pengene. De øvrige 60 deler resten.</p>
+<div class="split" aria-hidden="true"><i></i><i></i></div><div class="line"><b>Tre største · 50 mio. kr.</b><span>Øvrige · 56,5 mio. kr.</span></div>
+<p>Søg på forening eller projekt. Tryk på en række for at se, hvad pengene går til.</p>
+<form onsubmit="return false"><input type="search" aria-label="Søg på forening eller projekt" placeholder="Søg fx på tennis" id="q"><select id="sort" aria-label="Sortering"><option>Største beløb først</option><option>Mindste beløb først</option><option>Navn A–Å</option></select></form>
+<output></output><section></section><button></button>
+<footer>Beløb inkl. moms. Søjlerne viser tilskud i forhold til det største på 20 mio. kr. Kilde: Aarhus Kommune, Anlægspuljen 2026.</footer></main>
+<script>
+const data=[["Den Erhvervsdrivende Fond Bellevuehallerne", "Etablere et lokalt samlingspunkt for idræt i Risskov. Projektet er en renovering og udbygning af Bellevuehallerne i Risskov.", 20000000], ["Aarhus Bears (på vegne af basketball i 8240)", "Tillægsbevilling til en ny idrætshal dedikeret til Basketball. Projekttitel: House of Opportunities & Potential (HOOP)", 15800000], ["Brabrand IF", "Tillægsbevilling til udvidelse af Brabrand Idrætsanlæg med Hal 3, forbedret logistik og flytning af bane 1", 14200000], ["Aarhus Watersports Complex", "Fullsize kabelbane i Bassin 7", 10000000], ["HEI Fodbold", "Etablering af nyt klubhus og opgraderede banefaciliteter i Egå-Skæring", 8904450], ["Solbjerg Søsport", "Etablering af nyt klubhus til Solbjerg Søsport", 8764500], ["VSK Aarhus Fodbold", "Tillægsbevilling til et nyt klubhus og stadionanlæg i Vejlby", 7400000], ["Skovbakken Tennis", "Samlet renovering og modernisering af Skovbakken Tennis' anlæg", 2631250], ["Aarhus Golf Club", "Gennemgribende forbedring/renovering af AGC's 18 hullers golfbane.", 2500000], ["AGF af 1880 Fodbold", "Udskiftning af 10 år gammelt kunstgræstæppe på bane 6 på Fredensvang", 1723950], ["Aarhus Fremad Fodbold (Støtteforeningen Trekanten)", "Udskiftning af eksisterende kunstgræsbane på Riisvangen", 1650000], ["Idrætshøjskolen Aarhus S/I", "Udskiftning af kunstgræstæppe til nyt non-infill tæppe", 1353275], ["Aarhus 1900 Atletik og Løb", "Kombineret solcelle, batteri og energibesparende tiltag - Aarhus Atletik- og Løbeakademi", 1193318], ["Århus Skov Division", "Etablering af friluftsområde ved Ravnsøhytten i Ry med friluftshytte, shelters, bålhytte og badebro til spejdere, skoler og udeliv", 810000], ["Aarhus Trail Builders", "Omlægning af mountainbikesporet i Marselisborg Skovene - fase 3", 748613], ["Skytteklubben DSB/ASF", "Udskiftning af elektronisk markering i Skytternes Hus", 613824], ["Erik Den Røde", "Ombygning af spejderhytte", 579265], ["Marselisspejderne", "Nyt sedumtag til hytte", 482500], ["Skydebaneforeningen Vestereng", "Udskiftning af elektronik hos Skydebaneforeningen Vestereng", 463643], ["Lyngbygaard Golf Klub", "Baneoptimering Lyngbygaard Golf Klub", 431625], ["Aabyhøj Amatør Teater", "Nyt scenelys", 400000], ["Vejlby-Risskov Hallen E/F", "Udvidelse af street og outdoor miljø på Haugstrups Plads v. Vejlby-Risskov Hallen", 400000], ["Århus KFUM & KFUK", "Grøn Gård – fra parkeringsplads til levende grønt fællesskabsrum", 350000], ["Aarhus Sejlklub", "Projektudvikling af Aarhus Sejlklubs nye klubhus på Aarhus Ø", 300000], ["Vejlby-Risskov Hallen", "Projektudvikling af Ny Hal i Nordbyen: Tilbygning af en ny hal til Vejlby-Risskov Hallen", 300000], ["ASA Fodbold", "Projektudvikling til en ny kunstgræsbane på Frederiksbjerg Idrætscenter", 281250], ["HEI Gymnastik & Motion", "Projektudvikling af mulighederne for ombygning og udbygning af gymnastiksal samt nybyg af ny bevægelsesfacilitet på Skæring Skole", 270000], ["Vejlby-Risskov Idrætsklub", "LED-belysning på kunstgræsbane", 262308], ["Aarhus 1900 Fodbold", "Projektudvikling af projekt nyt klubhus", 225000], ["DDS Risskov Piger", "Etablering af udekøkken til Risskov Spejderne", 225000], ["Christiansbjerg IF", "Energioptimering af Christiansbjerg IFs klubhus og lokaler", 199994], ["Aarhus Internationale Sejlsportscenter", "Projektudvikling af Den Dobbelte Bro", 187500], ["Sabro Rideklub 1", "Nye spiltorve i Sabro Rideklubs elevstald", 175750], ["Lystrup IF Fodbold", "Overdækning af klubbens eksisterende atrium, som ligger i direkte forbindelse med klubhuset.", 174375], ["Skårupgård Sportsrideklub", "Etablering af sikkerhed og hegn om ny udendørs multiridebane", 168120], ["Samvirkende Aarhusianske Kegleklubber", "Etablering af Classic keglebaner på Göteborg Allé 9 (Skøjtehallen)", 168000], ["Aarhus 1900 Inlinere", "Ny asfaltbelægning på klubbens 200 m. speedskating-bane", 165000], ["Momentet - Lystrup Svømme- og Aktivitetscenter", "Opsætning af energisparende vifter over varmtvandsbassinet i den foreningsejede svømmefacilitet.", 157918], ["Mollerup Golf Club", "Projektudvikling - Mollerup - Et nyt fællesskabspunkt i Risskov og Egådalen", 150000], ["Træskibsforeningen i Aarhus", "Udvikling og opkvalificering af projekt nyt klubhus", 129000], ["Bordtennisklubben Sisu-MBK", "Linoleumsgulve erstattes med et rigtigt bordtennisgulv", 125000], ["Kløverhytten v/DDS", "Udskiftning af vinduer og køjer", 115200], ["BMI Tennis", "Renovering af lysanlæg", 112000], ["Idræt Venskab Forening", "Overdækning og skur ved IVFs klubhus som skal skabe bedre og mere attraktive forhold for tilskuere ved klubbens hjemmekampe", 100000], ["Skødstrup Tennis", "Etabering af nyt køkken og terrasse", 98500], ["Aarhus Dirt Jump Forening", "Etablering af træ-pumptrack i Aarhus Bike Park på Vestereng", 94406], ["Aarhus 1900 Tennis", "Udskiftning af terrasseplanker ved klubhus", 86713], ["Brabrand Tennisklub", "Etablering af automatisk vandingsanlæg på tennisbaner", 83750], ["Marselisborg Kajak Club", "Bådebro og ventilationsanlæg til klubhus", 75000], ["Disc Golf Klubben Opdrift", "Mobil materielcontainer til opbevaring og transport af værktøj og materialer samt overdække til de foreningsfrivillige ved arbejdsdage og klubarrangementer", 71429], ["BK Fluen / Koncentrationssporten Aarhus", "Lokaler i Folkehuset Viby J til koncentrationssport", 68500], ["Sabro Rideklub 2", "Forbedring af Sabro Rideklubs ridebaner", 63750], ["Aarhus Cricket Club", "Etablering af indendørs cricketnet i Globus1", 61500], ["Skovbakken Squash Klub", "Renovering af banevægge og gulv på 4 baner", 55250], ["DcH Harlev", "Etablering af træterrasse på to sider af nyt klubhus", 55000], ["Disc Golf Klubben Opdrift", "Tillægsbevilling til Disc Golf bane i Skjoldhøjkilen", 51050], ["Aarhus Rulleski", "Container til rulleskiudstyr", 49000], ["KFUM-Spejderne i Lystrup", "Nyt tag til gammelt bålhus", 49000], ["Virup IF", "Basketballkurve til Viruphuset", 40625], ["Beder-Malling Idrætsforening, Outdoor", "Outdoor faciliteter: Trailer til transport af udstyr til kysten, Tipi, indretning af grejbank med hylder mv.", 29500], ["Viby Badminton Klub", "Modernisering af styrke- og bevægelsesrum", 25844], ["Kolt-Hasselager IF Fodbold", "Forhøjelse af lydmur med 1,5 meter højt net/metalhegn til indfangning af vildfarende bolde", 24000], ["Foreningen Einherjerne", "Forbedring af akustik og belysning i Einherjernes foreningslokale", 12956]],el=s=>document.querySelector(s),q=el('input'),sort=el('select'),btn=el('button'),fmt=n=>n.toLocaleString('da-DK')+' kr.',norm=s=>s.toLowerCase().replaceAll('å','aa').replace(/[-,]/g,' ');
+let all=false;
+function draw(){
+let a=data.filter(([n,p])=>norm(q.value).trim().split(/\s+/).every(w=>norm(n+' '+p).includes(w)));
+if(sort.selectedIndex===1)a.reverse();if(sort.selectedIndex===2)a.sort((x,y)=>x[0].localeCompare(y[0],'da'));
+el('output').textContent=a.length?a.length+' af 63 projekter · '+fmt(a.reduce((s,x)=>s+x[2],0)):'Ingen resultater. Prøv et andet søgeord.';
+el('section').innerHTML=a.slice(0,all?63:7).map(([n,p,v])=>`<details><summary><div><b>${n}</b><strong>${fmt(v)}</strong></div><span><i style="width:${v/200000}%"></i></span></summary><p>${p}</p></details>`).join('');
+btn.hidden=a.length<=7;btn.textContent=all?'Vis færre':'Vis alle '+a.length+' projekter'}
+q.oninput=sort.onchange=()=>{all=false;draw()};btn.onclick=()=>{all=!all;draw();if(!all)q.focus()};draw()
+</script>
+<script>
+(function () {
+  var wrap = document.querySelector('.wrap');
+  if (!wrap || window.parent === window) return;
+  var lastHeight = 0, lastWidth = 0, scheduled = false;
+  function measure() {
+    scheduled = false;
+    var bottom = 0;
+    for (var i = 0; i < wrap.children.length; i++) {
+      var el = wrap.children[i];
+      if (getComputedStyle(el).display === 'none') continue;
+      bottom = Math.max(bottom, el.offsetTop + el.offsetHeight);
+    }
+    var style = getComputedStyle(wrap);
+    var height = Math.ceil(bottom + parseFloat(style.paddingBottom || '0'));
+    if (height > 0 && height !== lastHeight) {
+      lastHeight = height;
+      window.parent.postMessage(
+        {type:'anlaeg26:resize', height:height}, '*');
+    }
+  }
+  function schedule() {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(measure);
+    }
+  }
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      var width = wrap.clientWidth;
+      if (width !== lastWidth) {
+        lastWidth = width;
+        schedule();
+      }
+    }).observe(wrap);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(schedule).observe(wrap,
+      {childList:true, subtree:true, characterData:true});
+  }
+  window.addEventListener('load', schedule);
+  wrap.addEventListener('toggle',schedule,true);
+  if (document.fonts && document.fonts.ready)
+    document.fonts.ready.then(schedule);
+  schedule();
+})();
+</script>
