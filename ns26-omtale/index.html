@@ -1,0 +1,104 @@
+<!doctype html><html lang=da><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Hvad er en omtale værd?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#000;font:16px/1.42 Arial,sans-serif;--b:#023b7e;--g:#e9eef2;--l:#cfd8e3;font-variant-numeric:tabular-nums}
+.wrap{position:relative;background:var(--g);padding:clamp(12px,4vw,30px);max-width:800px;margin:auto}
+header{display:flex;align-items:center;gap:9px;color:var(--b);font:bold 11px Arial;letter-spacing:1.6px}
+header:before{content:'';width:30px;height:20px;background:repeating-linear-gradient(90deg,var(--b) 0 3px,transparent 3px 5px);clip-path:polygon(0 40%,15% 40%,15% 10%,32% 10%,32% 30%,48% 30%,48% 0,65% 0,65% 25%,82% 25%,82% 42%,100% 42%,100% 58%,82% 58%,82% 75%,65% 75%,65% 100%,48% 100%,48% 70%,32% 70%,32% 90%,15% 90%,15% 60%,0 60%)}
+h1{font:bold clamp(28px,6.1vw,42px)/1.04 Georgia;letter-spacing:-.04em;margin:15px 0 8px}p{margin:8px 0 16px}footer,small{display:block;color:#334155;font:13px/1.45 Arial}footer{margin-top:16px;border-top:1px solid #bccada;padding-top:10px}
+section{padding:clamp(12px,3vw,22px);background:white;border-radius:10px}button,select{cursor:pointer;background:white;color:var(--b);font: bold 14px Arial;border:1px solid var(--l);border-radius:6px;padding:10px;min-height:44px;max-width:100%}button:hover,select:hover{background:#dfe9f6}button:focus-visible,summary:focus-visible{outline:3px solid #da8027;outline-offset:1px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap}strong{font:bold clamp(25px,6vw,40px) Arial;letter-spacing:-.04em;color:var(--b)}.line{display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:7px;text-align:left;width:100%;border:0;border-bottom:1px solid var(--l);border-radius:0;padding:10px 0;font:inherit;font-size:clamp(13px,3.3vw,16px);color:black}
+.line:before{content:'✓';background:var(--b);color:white;text-align:center;border-radius:4px;font:bold 15px/20px Arial;height:20px}.line[aria-pressed=false]:before{content:'';background:white;border:1px solid #738398}.line[aria-pressed=false]{text-decoration:line-through;color:#516073}
+.bar{background:var(--g);height:17px;margin:5px 0 13px;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;transition:width .4s;background:var(--b)}.bar:first-of-type i{background:#6e9aca}
+.bon{margin:22px auto;max-width:490px;font:15px/1.4 monospace;border-radius:0;box-shadow:0 10px 22px #19344a20;position:relative;animation:open .6s}
+.bon:before,.bon:after{content:'';position:absolute;left:0;right:0;height:10px;background:linear-gradient(135deg,white 50%,transparent 51%) 0 0/14px 14px,linear-gradient(225deg,white 50%,transparent 51%) 0 0/14px 14px;top:100%}.bon:before{top:-10px;transform:rotate(180deg)}
+.bon .line{font-size:clamp(12px,3.5vw,15px);border:0}.ticket{text-align:center;border-bottom:1px dashed;padding-bottom:12px;letter-spacing:2px}.code{margin:15px auto 6px;width:170px;height:32px;background:repeating-linear-gradient(90deg,#000 0 2px,white 2px 6px,#000 6px 7px,white 7px 9px,#000 9px 14px,white 14px 16px,#000 16px 19px,white 19px 24px)}
+@keyframes open{from{clip-path:inset(0 0 90%)}to{clip-path:inset(-10%)}}
+summary{cursor:pointer;color:var(--b);font-weight:bold;padding:10px 0}details{font-size:14px}details p{margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.card{display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:14px;padding:16px 8px;font-size:16px;line-height:1.25}.card svg{width:75px}.card[aria-pressed=true]{color:white;background:var(--b);animation:flip .3s}.card b{font-size:20px}.card span{font-size:13px}
+@keyframes flip{from{transform:rotateY(85deg)}}
+.chart{display:flex;gap:2%;text-align:center;margin:15px 0;font-size:clamp(12px,3vw,16px)}.col{flex:1}.block{height:135px;background:repeating-linear-gradient(135deg,#dfe9f6 0 6px,#97b5da 6px 8px);border:1px solid var(--b);margin:7px 0;transform-origin:bottom;transform:scaleY(0)}.col:last-child .block{background:var(--b)}.go .block{animation:rise .45s ease-out both;animation-delay:var(--delay)}@keyframes rise{to{transform:scaleY(1)}}
+input{width:100%;accent-color:var(--b);height:34px;margin:5px 0}label{display:block;margin:10px 0}select{width:100%;margin-top:5px}.dark{background:var(--b);padding:16px;color:white;border-radius:6px;margin-top:12px}.dark strong{color:white;display:block}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.card{flex-direction:row;text-align:left;font-size:14px;gap:7px;padding:12px}.card svg{width:39px;flex:none}.card b{font-size:16px}.card span,.card b{white-space:nowrap}section{font-size:14px}.bon{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.block{transform:none}}
+</style>
+<main class=wrap><header>NORTHSIDE · 2022–2026</header><h1>Hvad er en omtale værd?</h1><p>Vend de tre kort og se, hvad de ville tælle for med kommunens faste sats.</p><div id=app></div><footer><b>Kilde</b> · Aarhus Kommunes afrapportering om Northside 2022–2026 med bilag og metodenotat. Beløb i kr. ekskl. moms. Værdierne er skøn. De viser ikke et målt økonomisk afkast.</footer></main>
+<script>
+const m=2,$=id=>document.getElementById(id),A=$('app'),fmt=x=>x.toLocaleString('da-DK'),C=3063525,T=5827650,
+data=[['Plads, støj og trafik',3145000,'3.400 timer à 925 kr. til bl.a. indretning, adgangsforhold og undersøgelser af støj og trafik.'],['Eksponering',1550000,'310.000 kr. pr. år for omtale og sociale medier. Ét års skøn er brugt fem gange.'],['Storskærme',400000,'Kommunale infospots i fire år à 100.000 kr. Kommunen brugte ikke skærmene i 2025.'],['Rundvisninger',364500,'Seks besøg om året i gennemsnit. Pr. besøg er der regnet med seks medarbejdertimer og fire ledelsestimer.'],['Vejvisning',231250,'50 timer om året à 925 kr. til blandt andet rutevideoer og transportinformation.'],['Skilte ved Åhavevej',136900,'37 timer à 925 kr. i hvert af fire år til skilteplaner ved vejlukning.']]
+const motion=!matchMedia('(prefers-reduced-motion:reduce)').matches
+function count(el,x){cancelAnimationFrame(el.frame);let start=performance.now(),from=+(el.dataset.v||0);function tick(t){let p=motion?Math.min(1,(t-start)/420):1;el.dataset.v=Math.round(from+(x-from)*(1-(1-p)**3));el.textContent=fmt(+el.dataset.v);if(p<1)el.frame=requestAnimationFrame(tick)}requestAnimationFrame(tick)}
+if([0,1,5].includes(m)){
+let rows=data.map(([n,v])=>'<button class=line aria-pressed=true><span>'+n+'</span><b>'+fmt(v)+'</b></button>').join('')
+let amounts='<div class=row>Kommunens bidrag <b>'+fmt(C)+'</b></div>'+(m===0?'<article class=bar><i style="width:52.57%;background:#6e9aca"></i></article>':'')+'<div class=row>Valgte ydelser <b id=sum></b></div>'+(m===0?'<article class=bar><i id=bar></i></article>':'')
+A.innerHTML='<section class="'+(m===1?'bon':'')+'">'+(m===1?'<div class=ticket><b>ESKELUNDEN</b><br>2022 — 2026<small>Illustration af kommunens skøn</small></div>'+rows+'<hr style="border:1px dashed">':'')+(m===5?'<div class=row><b>Kommunen</b><b>Ydelser</b></div><svg viewBox="0 0 340 112" aria-hidden=true><path fill="#6e9aca" d="M170 58L146 108H194Z"/><g id=beam style="transform-origin:170px 58px;transition:transform .55s"><rect x="14" y="53" width="312" height="10" rx="5" fill="#023b7e"/><rect x="22" y="25" width="52" height="28" rx="3" fill="#6e9aca"/><g id=load></g></g><circle cx="170" cy="58" r="6" fill="#f6b56d"/></svg>':'')+amounts+'<div class=row style="margin:12px 0"><div role=status><strong id=ratio></strong><small>i anslået værdi pr. kommunal krone</small></div><button id=reset>Nulstil</button></div><small id=state></small>'+(m===1?'<div class=code></div><center>Tak for besøget i Eskelunden</center>':rows)+'</section><details><summary>Hvad dækker posterne?</summary>Kommunens bidrag består af 1.438.525 kr. i samarbejdsaftalen og 1.625.000 kr. i konsulentaftalen. Down the Drain har anslået timer og satser.'+data.map(([n,v,d])=>'<p><b>'+n+'</b> · '+d+'</p>').join('')+'</details>'
+const bs=[...A.querySelectorAll('.line')]
+function update(){let x=bs.reduce((s,b,i)=>s+(b.ariaPressed==='true'?data[i][1]:0),0);count($('sum'),x);$('ratio').textContent=(x/C).toFixed(2).replace('.',',')+' kr.';$('state').textContent=x===T?'Kommunens opgørelse · Alle seks poster':'Dit regneeksempel · Kommunens bidrag er fastholdt.';if(m===0)$('bar').style.width=x/T*100+'%';if(m===5){$('beam').style.transform='rotate('+((x-C)/C*15)+'deg)';let y=53;$('load').innerHTML=data.map((a,i)=>{if(bs[i].ariaPressed!=='true')return '';let h=a[1]/C*28;y-=h;return '<rect x="266" y="'+y+'" width="52" height="'+h+'" fill="'+(i%2?'#f6b56d':'#023b7e')+'"/>'}).join('')}}
+bs.forEach(b=>b.onclick=()=>{b.ariaPressed=String(b.ariaPressed!=='true');update()});$('reset').onclick=()=>{bs.forEach(b=>b.ariaPressed='true');update()};update()
+}
+if(m===2){
+let icons=['M8 7H56V57H8Z M16 40H48M16 48H40M32 13L35 21L44 22L37 28L39 36L32 31L25 36L27 28L20 22L29 21Z','M7 6H46V23M7 6V55H30M14 15H36M14 23H25 M47 46L60 59 M50 36A13 13 0 1 1 24 36A13 13 0 1 1 50 36Z','M5 13H25M5 24H25M5 35H20M34 46V14L56 8V40M34 46a7 5 0 1 1 0-.1M56 40a7 5 0 1 1 0-.1']
+A.innerHTML='<div class=grid>'+['Positiv anmeldelse','Kritisk artikel','Sætliste på nettet'].map((n,i)=>'<button aria-pressed=false class=card><svg viewBox="0 0 64 64" aria-hidden=true><path stroke="currentColor" fill="none" stroke-width="3" d="'+icons[i]+'"/></svg>'+n+'<span>Vend ↻</span></button>').join('')+'</div><p><small>Illustrative eksempler. Kun omtaler, der indgår i optællingen, tæller med. Der er ikke lavet en toneanalyse af alle omtaler.</small></p><section><div class=row><b>Prøv selv</b><label>Antal omtaler <output id=n></output></label></div><input aria-label="Antal omtaler" id=r type=range min=0 max=254 value=1><strong id=res></strong><small id=desc></small><details><summary>Hvilke omtaler indgår?</summary>Kommunen opgjorde 176 unikke danske og 78 internationale omtaler. Festivalens liste indeholder 42 links til individuelle sætlister. Det er ikke bekræftet, hvilke konkrete artikler og sætlister der indgår i beregningen.</details></section>'
+let cards=[...document.querySelectorAll('.card')]
+function calc(){let n=+$('r').value;$('n').textContent=n;$('res').textContent=fmt(n*575)+' kr.';$('desc').textContent=n+' × 575 kr. i anslået medieomkostning'}
+cards.forEach(b=>b.onclick=()=>{let on=b.ariaPressed!=='true';b.ariaPressed=String(on);b.lastElementChild.outerHTML=on?'<b>575 kr.</b>':'<span>Vend ↻</span>';$('r').value=cards.filter(b=>b.ariaPressed==='true').length;calc()});$('r').oninput=calc;calc()
+}
+if(m===3){
+A.innerHTML='<section><small>Anslået eksponering i tusinde kroner</small><div class=chart>'+[2022,2023,2024,2025,2026].map((x,i)=>'<div class=col><b>310</b><div class=block style="--delay:'+(4-i)*.32+'s"></div>'+x+'</div>').join('')+'</div><small>■ 2026 er beregningsgrundlaget. De skraverede søjler viser skøn overført til tidligere år.</small><div class=dark>5 × 310.000 kr.<strong id=total></strong></div><p>Silverlining Research kaldte overførslen en »skævvridning« og anbefalede et forbehold. Kommunen tilføjede, at den vurderer årene som sammenlignelige. Beløbet blev fastholdt.</p><button id=replay>↻ Vis igen</button></section><details><summary>Sådan opstod de 310.000 kr.</summary>Kommunens afrundede skøn bygger på dansk omtale (101.000 kr.), international omtale (45.000 kr.), betalte visninger (120.000 kr.) og organiske visninger (43.000 kr.). Samlet cirka 310.000 kr. om året.<p>Hovedperioden var 8. juni 2025 til 6. juni 2026. Internationale omtaler blev optalt fra 1. oktober 2025 til 1. oktober 2026.</p></details>'
+let timer,chart=A.querySelector('.chart')
+function go(){clearTimeout(timer);chart.classList.remove('go');void chart.offsetWidth;chart.classList.add('go');let n=1;function step(){ $('total').textContent=fmt(310000*(motion?n:5))+' kr.';if(motion&&++n<=5)timer=setTimeout(step,320)}step()}
+$('replay').onclick=go;let observer=new IntersectionObserver(es=>{if(es[0].isIntersecting){go();observer.disconnect()}});observer.observe(chart)
+}
+if(m===4){
+let tasks=[[10,'Opslag og svar på sociale medier'],[40,'Udvikling af kommunikation'],[50,'Samlet vejvisning pr. år'],[600,'Pladsudvikling pr. år 2024–26'],[800,'Pladsudvikling pr. år 2022–23']]
+A.innerHTML='<section><label>Opgave<select id=task>'+tasks.map(([h,n])=>'<option value="'+h+'">'+n+'</option>').join('')+'<option value="">Eget timetal</option></select></label><div class=row><b id=hours></b><small>0–800 timer</small></div><input type=range id=r min=0 max=800 value=50 aria-label="Antal timer"><label>Timepris<select id=rate><option value=925>Faglig medarbejder · 925 kr.</option><option value=1650>Ledelse · 1.650 kr.</option></select></label><div class=dark><span id=eq></span><strong id=result></strong></div><p id=note></p><small>De 50 timer til vejvisning omfatter 40 timer til kommunikation og 10 til opslag og svar. Kommunen bruger medarbejdersatsen til alle de viste opgaver.</small></section>'
+let task=$('task'),r=$('r'),rate=$('rate');task.value='50'
+function calc(){$('hours').textContent=r.value+' timer';$('eq').textContent=r.value+' × '+fmt(+rate.value)+' kr.';count($('result'),r.value*rate.value);$('note').textContent=task.value&&rate.value==='925'?'Med kommunens forudsætninger':'Dit regneeksempel med ændrede forudsætninger'}
+task.onchange=()=>{if(task.value)r.value=task.value;calc()};r.oninput=()=>{task.value='';calc()};rate.onchange=calc;calc()
+}
+</script>
+<script>
+(function () {
+  var wrap = document.querySelector('.wrap');
+  if (!wrap || window.parent === window) return;
+  var lastHeight = 0, lastWidth = 0, scheduled = false;
+  function measure() {
+    scheduled = false;
+    var bottom = 0;
+    for (var i = 0; i < wrap.children.length; i++) {
+      var el = wrap.children[i];
+      if (getComputedStyle(el).display === 'none') continue;
+      bottom = Math.max(bottom, el.offsetTop + el.offsetHeight);
+    }
+    var style = getComputedStyle(wrap);
+    var height = Math.ceil(bottom + parseFloat(style.paddingBottom || '0'));
+    if (height > 0 && height !== lastHeight) {
+      lastHeight = height;
+      window.parent.postMessage(
+        {type:'ns26-omtale:resize', height:height}, '*');
+    }
+  }
+  function schedule() {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(measure);
+    }
+  }
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      var width = wrap.clientWidth;
+      if (width !== lastWidth) {
+        lastWidth = width;
+        schedule();
+      }
+    }).observe(wrap);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(schedule).observe(wrap,
+      {childList:true, subtree:true, characterData:true, attributes:true});
+  }
+  window.addEventListener('load', schedule);
+  if (document.fonts && document.fonts.ready)
+    document.fonts.ready.then(schedule);
+  schedule();
+})();
+</script>
